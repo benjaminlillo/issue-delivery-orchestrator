@@ -436,8 +436,8 @@ pushear la branch, no crear una PR y no entrar a convergencia remota.
    precargadas con su tiempo y las fallidas u omitidas, la lista de criterios de
    `User Experience Acceptance` como checklist para la revisión del usuario, logs disponibles, path del recibo y
    `cleanupCommand`, el resumen "Decisiones tomadas sin tu aprobación" de
-   [decision-policy.md](references/decision-policy.md), el enlace reproducible o descargable de la
-   demo (o su omisión/fallo) y, en
+   [decision-policy.md](references/decision-policy.md), el enlace Markdown con la
+   ruta absoluta de la demo en `.context/demos/` (o su omisión/fallo) y, en
    `conductor-cloud`, la línea informativa sobre el escritorio o, en `t3-runner` y `paseo-runner`, un link fresco de
    `preview-link --runtime <id> --app <app>` con las instrucciones de [t3-runner.md](references/t3-runner.md), sin preguntar.
    Decir expresamente: revisión Computer Use no ejecutada, evidencia de aprobación no creada y
@@ -728,8 +728,8 @@ cambiaron. Luego, sin esperar al usuario:
    `wait-review` no corrió sobre el HEAD actual o si `review-gate` no pasa.
 
 Terminar mostrando el blast radius, las lecciones creadas (o que no hubo), los links del runtime fresco para prueba manual, las páginas
-precargadas y las fallidas u omitidas, el enlace reproducible o descargable de la demo
-(o su omisión/fallo), el resumen "Decisiones tomadas sin tu aprobación" de
+precargadas y las fallidas u omitidas, el enlace Markdown con la ruta absoluta de la demo en
+`.context/demos/` (o su omisión/fallo), el resumen "Decisiones tomadas sin tu aprobación" de
 [decision-policy.md](references/decision-policy.md) y, en `conductor-cloud`, la línea informativa
 sobre el escritorio o, en `t3-runner` y `paseo-runner`, un link fresco de `preview-link --runtime <id> --app <app>` según
 [t3-runner.md](references/t3-runner.md), sin

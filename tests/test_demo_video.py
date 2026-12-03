@@ -16,10 +16,13 @@ class DemoVideoTests(unittest.TestCase):
         self.video = run_root(self.worktree, "run-1") / "validation" / "demo.mp4"
         self.video.parent.mkdir(parents=True)
         self.video.write_bytes(b"recorded-video")
+        self.copy = self.worktree / ".context" / "demos" / "TS-1-solucion.mp4"
+        self.copy.parent.mkdir(parents=True)
+        self.copy.write_bytes(b"recorded-video")
         self.receipt = {
             "status": "RECORDED", "verifiedCommit": "sha", "runtimeId": "runtime-1",
             "uiTickets": ["T-1", "REPAIR-1"],
-            "videos": [{"path": str(self.video), "ticketIds": ["T-1", "REPAIR-1"]}],
+            "videos": [{"path": str(self.video), "delivered": str(self.copy), "ticketIds": ["T-1", "REPAIR-1"]}],
         }
 
     def validate(self):
@@ -76,7 +79,9 @@ class DemoVideoTests(unittest.TestCase):
         self.receipt["videos"][0]["ticketIds"] = ["T-1"]
         with self.assertRaisesRegex(RunBlocked, "cover all"):
             self.validate()
-        self.receipt["videos"].append({"path": str(self.video), "ticketIds": ["REPAIR-1"]})
+        self.receipt["videos"].append(
+            {"path": str(self.video), "delivered": str(self.copy), "ticketIds": ["REPAIR-1"]}
+        )
         self.assertEqual(len(self.validate()["videos"]), 2)
         self.receipt["videos"][1]["ticketIds"] = ["T-99"]
         with self.assertRaisesRegex(RunBlocked, "reference UI-reviewable ticket IDs"):
@@ -90,6 +95,19 @@ class DemoVideoTests(unittest.TestCase):
             self.receipt["uiTickets"] = tickets
             with self.assertRaisesRegex(RunBlocked, "unique ticket IDs"):
                 self.validate()
+
+
+    def test_requires_an_absolute_copy_in_the_workspace_demos_folder(self):
+        self.assertEqual(self.validate()["videos"][0]["delivered"], str(self.copy.resolve()))
+        for delivered in (None, ".context/demos/TS-1-solucion.mp4", str(self.video), "/tmp/demo.mp4"):
+            with self.subTest(delivered=delivered):
+                self.receipt["videos"][0]["delivered"] = delivered
+                with self.assertRaisesRegex(RunBlocked, "delivered"):
+                    self.validate()
+        self.receipt["videos"][0]["delivered"] = str(self.copy)
+        self.copy.write_bytes(b"")
+        with self.assertRaisesRegex(RunBlocked, "copy is missing or empty"):
+            self.validate()
 
 
 if __name__ == "__main__":

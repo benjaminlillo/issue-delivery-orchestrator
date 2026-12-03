@@ -56,7 +56,17 @@ def validate_demo_video(
             raise RunBlocked("Demo video recording must live inside the run directory")
         if not candidate.is_file() or candidate.stat().st_size == 0:
             raise RunBlocked("Demo video recording is missing or empty")
-        video = {"ticketIds": ids, "path": str(candidate.relative_to(worktree))}
+        delivered = item.get("delivered")
+        demos = (worktree / ".context" / "demos").resolve()
+        copy = Path(delivered).resolve() if isinstance(delivered, str) and delivered.strip() else None
+        if copy is None or not Path(delivered).is_absolute() or not copy.is_relative_to(demos):
+            raise RunBlocked(
+                "Every demo video needs 'delivered': the absolute path of its copy in "
+                f"{demos}, which the user opens from the session"
+            )
+        if not copy.is_file() or copy.stat().st_size == 0:
+            raise RunBlocked("Delivered demo video copy is missing or empty")
+        video = {"ticketIds": ids, "path": str(candidate.relative_to(worktree)), "delivered": str(copy)}
         url = item.get("url")
         if url is not None:
             try:
