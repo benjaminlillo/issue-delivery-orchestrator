@@ -112,9 +112,17 @@ class RuntimeProcessTests(unittest.TestCase):
             }))
             video = input_path.parent / "demo.webm"
             video.write_bytes(b"recorded-video")
+            exclude = Path(state["worktree"]) / ".git" / "info" / "exclude"
+            exclude.parent.mkdir(parents=True, exist_ok=True)
+            with exclude.open("a") as handle:
+                handle.write(".context/\n")
+            delivered = Path(state["worktree"]) / ".context" / "demos" / "demo.webm"
+            delivered.parent.mkdir(parents=True, exist_ok=True)
+            delivered.write_bytes(b"recorded-video")
             demo = {
                 "status": "RECORDED", "verifiedCommit": head, "runtimeId": state["activeRuntimeId"],
-                "uiTickets": ["T-1"], "videos": [{"ticketIds": ["T-1"], "path": str(video)}],
+                "uiTickets": ["T-1"],
+                "videos": [{"ticketIds": ["T-1"], "path": str(video), "delivered": str(delivered)}],
             }
             input_path.write_text(json.dumps({
                 "services": [{"name": "web"}], "warmup": str(warmup_path), "demoVideo": demo,
@@ -205,9 +213,17 @@ class RuntimeProcessTests(unittest.TestCase):
             }))
             video = input_path.parent / "demo.webm"
             video.write_bytes(b"recorded-video")
+            exclude = Path(state["worktree"]) / ".git" / "info" / "exclude"
+            exclude.parent.mkdir(parents=True, exist_ok=True)
+            with exclude.open("a") as handle:
+                handle.write(".context/\n")
+            delivered = Path(state["worktree"]) / ".context" / "demos" / "demo.webm"
+            delivered.parent.mkdir(parents=True, exist_ok=True)
+            delivered.write_bytes(b"recorded-video")
             demo = {
                 "status": "RECORDED", "verifiedCommit": head, "runtimeId": state["activeRuntimeId"],
-                "uiTickets": ["T-1"], "videos": [{"ticketIds": ["T-1"], "path": str(video)}],
+                "uiTickets": ["T-1"],
+                "videos": [{"ticketIds": ["T-1"], "path": str(video), "delivered": str(delivered)}],
             }
             input_path.write_text(json.dumps({
                 "services": [{"name": "web"}], "warmup": str(warmup_path), "demoVideo": demo,

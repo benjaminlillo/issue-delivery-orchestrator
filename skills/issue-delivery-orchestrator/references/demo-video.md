@@ -6,7 +6,7 @@ Después de levantar y precargar el runtime final, antes de `runtime-handoff`, r
 historias y reparaciones implementados. Grabar siempre que haya al menos un ticket revisable por
 UI: incluye cambios de comportamiento observables mediante la interfaz aunque el diseño no cambie.
 Si sólo hay cambios internos sin impacto visible ni comportamiento revisable por UI, no grabar y
-registrar `SKIPPED` con el motivo. No pedir al usuario elegir herramienta ni alojamiento.
+registrar `SKIPPED` con el motivo. No pedir al usuario elegir herramienta.
 
 Aplica a Codex, Superset, Vanilla, Conductor Cloud y runners de T3 Code y Paseo, tanto en `full` como en `manual-runtime`.
 La demo es para que el usuario vea el resultado; no reemplaza las capturas ni aprueba la revisión UI.
@@ -26,19 +26,26 @@ autorizados del runtime. No reiniciar los servicios ni cambiar de runtime entre 
 
 ## Grabar y entregar
 
-- El agente decide herramienta, formato, duración, uno o varios videos y alojamiento según las
-  capacidades disponibles. Mostrar las acciones y sus resultados a un ritmo legible, cubriendo los
+- El agente decide herramienta, formato, duración y uno o varios videos según las capacidades
+  disponibles. Mostrar las acciones y sus resultados a un ritmo legible, cubriendo los
   tickets revisables por UI. No exigir un proveedor ni un video por historia.
 - Capturar la aplicación real corriendo en el runtime final activo del run, con el SHA de
   `finalRuntimeReset` y las URLs de su manifiesto. No usar otro servidor, una build distinta,
   mockups, capturas ensambladas ni videos del runtime previo a `runtime-reset`.
 - Usar el login normal y los datos de prueba de ese runtime; no simular respuestas ni alterar
   autenticación o configuración para la demo. Dejar los servicios activos al terminar.
-- Guardar grabación, script y logs bajo el directorio ignorado del run. Mantener una copia local
-  del video. El agente comprueba que el archivo finalizó, es reproducible y que el enlace elegido
-  permite al usuario abrirlo o descargarlo desde la sesión. Una ruta local sirve sólo cuando la
-  interfaz la hace accesible al usuario; si no, elegir una forma de compartir el archivo.
-- Entregar el enlace en el mensaje final de la sesión con una frase sobre lo que muestra. No
+- Guardar grabación, script y logs bajo el directorio ignorado del run. El agente comprueba que
+  el archivo finalizó y es reproducible.
+- Copiar cada video final a `<worktree>/.context/demos/<ISSUE>-<nombre>.<ext>`, donde `<worktree>`
+  es la raíz del workspace del run. Preferir MP4 (H.264) si hay `ffmpeg`; si no, entregar el WebM.
+  Comprobar la copia igual que el original. Si `git check-ignore .context/` no la ignora, agregar `.context/` a
+  `.git/info/exclude`: el handoff exige un worktree limpio.
+- Entregar cada video en el mensaje final como enlace Markdown con la ruta absoluta de esa copia,
+  por ejemplo `[Demo de PRO-823](/home/vercel-sandbox/turboshop/.context/demos/PRO-823-solucion.mp4)`,
+  con una frase sobre lo que muestra y su duración. Así el usuario lo abre con un clic dentro de
+  Conductor. No publicar la demo en una página propia, un servidor del run, el preview URL ni otro
+  alojamiento, y nunca entregar sólo un enlace externo, una ruta de `/tmp` o una ruta relativa.
+  Si el entorno no es Conductor, entregar igualmente la ruta absoluta de la copia. No
   agregar la demo al manifiesto de `publish-evidence`, a Linear ni a la PR. No hace falta publicarla
   allí. Comprobar la calidad del archivo final según la sección siguiente antes de entregarlo.
 - Si no puede grabarse o entregarse tras intentar un método disponible, registrar `FAILED` con
@@ -101,7 +108,7 @@ autorizados del runtime. No reiniciar los servicios ni cambiar de runtime entre 
     "videos": [{
       "ticketIds": ["T-1", "T-2"],
       "path": ".local-runtime/issue-delivery-orchestrator/<run-id>/validation/demo/solution.webm",
-      "url": "https://<alojamiento elegido por el agente>/solution.webm"
+      "delivered": "/<worktree absoluto>/.context/demos/<ISSUE>-solucion.mp4"
     }]
   }
 }
@@ -109,8 +116,9 @@ autorizados del runtime. No reiniciar los servicios ni cambiar de runtime entre 
 
 `uiTickets` contiene todos los tickets revisables por UI, incluidas reparaciones. El agente decide
 esa clasificación desde el spec y el alcance implementado; el motor comprueba que todos los IDs
-declarados estén cubiertos. `path` es obligatorio, dentro del directorio del run; `url` es opcional
-si el archivo local ya es accesible desde la sesión. No hay formato ni tamaño de video fijos.
+declarados estén cubiertos. `path` es obligatorio, dentro del directorio del run. `delivered` también: la ruta absoluta de la
+copia en `<worktree>/.context/demos/`, que el motor comprueba y que se entrega al usuario. `url` es
+opcional y sólo admite HTTP(S); no reemplaza a `delivered`. No hay formato ni tamaño de video fijos.
 
 Sin tickets revisables por UI: `status: "SKIPPED"`, `uiTickets: []`, `videos: []` y `reason`.
 Si falla: `status: "FAILED"`, conservar los `uiTickets`, usar `videos: []` y explicar `reason`.
