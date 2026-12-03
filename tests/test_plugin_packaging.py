@@ -43,6 +43,16 @@ class PluginPackagingTests(unittest.TestCase):
         ):
             self.assertIn(signal, contract)
 
+    def test_grill_requires_change_diagrams_with_a_rendering_guide(self):
+        grill = (ROOT / "skills" / "issue-delivery-grill" / "SKILL.md").read_text()
+        guide = (ROOT / "skills" / "issue-delivery-grill" / "references" / "change-diagrams.md").read_text()
+
+        self.assertIn("## Change Diagrams", grill)
+        self.assertLess(grill.index("## Solution\n"), grill.index("## Change Diagrams\n"))
+        self.assertIn("references/change-diagrams.md", grill)
+        for signal in ("flowchart TB", "flowchart LR", "erDiagram", "classDef cambia", "mermaid-cli"):
+            self.assertIn(signal, guide)
+
 
 if __name__ == "__main__":
     unittest.main()

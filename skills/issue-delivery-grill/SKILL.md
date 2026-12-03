@@ -189,6 +189,10 @@ Spec ID: SPEC-...
 ## Solution
 <Observable behavior and high-level architecture that solve the problem.>
 
+## Change Diagrams
+<Mermaid diagrams per references/change-diagrams.md: Componentes, Arquitectura and Entidad relación
+as they apply, each as the current state with the changes marked and the new state, or None.>
+
 ## Scope — YAGNI
 
 ### Now
@@ -267,9 +271,17 @@ no decision an implementer would need to ask about.
 Output the spec body without orchestrator HTML markers. `issue-delivery-spec-publisher` owns
 insertion between the canonical markers and initialization of the tickets block.
 
+Draw the `Change Diagrams` section following [change-diagrams.md](references/change-diagrams.md):
+a component diagram when code changes, an architecture diagram when pieces are added or
+infrastructure changes at any level, and an entity-relationship diagram when database models
+change. Each one shows the current state with the changes marked and then the new state. Render
+every diagram before presenting the spec, as that reference explains.
+
 Before presenting the spec, verify:
 
 - A non-empty `Spec ID` and title exist.
+- `Change Diagrams` has every diagram type the change calls for, each with its current and new
+  state, rendered without errors and without overlaps.
 - Every required heading appears once and in order.
 - `Now` contains no speculative capability.
 - Every changed seam has the required ownership record.

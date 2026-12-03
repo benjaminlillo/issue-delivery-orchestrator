@@ -160,6 +160,14 @@ These steps follow the official
 [Codex plugin packaging](https://developers.openai.com/plugins/build/plugins) and
 [plugin usage](https://learn.chatgpt.com/docs/plugins) guidance.
 
+## Change diagrams in the spec
+
+Every spec has a `Change Diagrams` section with Mermaid diagrams, which Linear renders: components
+when code changes, architecture when pieces are added or infrastructure changes, and entity
+relationship when database models change. Each shows the current state with the changes marked
+(`· cambia`, `· sale`, `· nuevo`) and then the new state. Grill renders them with mermaid-cli before
+presenting the spec. See [change diagrams](skills/issue-delivery-grill/references/change-diagrams.md).
+
 ## UI prototype in Grill
 
 When a change has UI stories, Grill builds a cheap HTML mock in the run directory that copies the
