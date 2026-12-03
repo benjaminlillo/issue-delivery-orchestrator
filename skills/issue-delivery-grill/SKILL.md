@@ -190,8 +190,9 @@ Spec ID: SPEC-...
 <Observable behavior and high-level architecture that solve the problem.>
 
 ## Change Diagrams
-<Mermaid diagrams per references/change-diagrams.md: Componentes, Arquitectura and Entidad relación
-as they apply, each as the current state with the changes marked and the new state, or None.>
+<Images rendered per references/change-diagrams.md: Componentes, Arquitectura and Entidad
+relación as they apply, each as the current state with the changes marked and the new state, with
+their Mermaid source folded below, or None.>
 
 ## Scope — YAGNI
 
@@ -275,13 +276,15 @@ Draw the `Change Diagrams` section following [change-diagrams.md](references/cha
 a component diagram when code changes, an architecture diagram when pieces are added or
 infrastructure changes at any level, and an entity-relationship diagram when database models
 change. Each one shows the current state with the changes marked and then the new state. Render
-every diagram before presenting the spec, as that reference explains.
+every diagram with `scripts/render-diagram.mjs`, which applies the shared style and the color
+legend, review the PNG, upload it with `codex-linear file upload` and embed it with its Mermaid
+source, as that reference explains.
 
 Before presenting the spec, verify:
 
 - A non-empty `Spec ID` and title exist.
 - `Change Diagrams` has every diagram type the change calls for, each with its current and new
-  state, rendered without errors and without overlaps.
+  state, rendered with the shared style and legend, without errors or overlaps, and uploaded.
 - Every required heading appears once and in order.
 - `Now` contains no speculative capability.
 - Every changed seam has the required ownership record.

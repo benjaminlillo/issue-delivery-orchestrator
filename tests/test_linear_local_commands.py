@@ -162,6 +162,43 @@ class LinearLocalCommandTests(unittest.TestCase):
         self.assertEqual({"title": "PRO-7: Guardar notificaciones"}, mutations[0]["input"])
         self.assertEqual("PRO-7: Guardar notificaciones", result["title"])
 
+    def test_file_upload_puts_the_file_and_returns_its_asset_url(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as raw:
+            image = Path(raw) / "componentes.png"
+            image.write_bytes(b"\x89PNG data")
+
+            def graphql(_credential, query, variables):
+                if "CodexLinearViewer" in query:
+                    return {"viewer": {"id": "u", "email": "dev@example.com"}, "organization": {"urlKey": "acme"}}
+                self.assertEqual({"contentType": "image/png", "filename": "componentes.png", "size": 9}, variables)
+                return {"fileUpload": {"success": True, "uploadFile": {
+                    "uploadUrl": "https://upload", "assetUrl": "https://uploads.linear.app/a.png",
+                    "headers": [{"key": "x-amz-acl", "value": "private"}],
+                }}}
+
+            sent = []
+
+            class Response:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *_):
+                    return False
+
+            def urlopen(request, timeout):
+                sent.append(request)
+                return Response()
+
+            with patch.object(self.cli, "_graphql", side_effect=graphql), \
+                    patch.object(self.cli.urllib.request, "urlopen", side_effect=urlopen):
+                result = self.cli._file_upload(argparse.Namespace(file=str(image)), self.credential)
+
+        self.assertEqual("https://uploads.linear.app/a.png", result["assetUrl"])
+        self.assertEqual("PUT", sent[0].get_method())
+        self.assertEqual(b"\x89PNG data", sent[0].data)
+        self.assertEqual("private", sent[0].get_header("X-amz-acl"))
+
     def test_milestones_resolve_by_name_in_the_issue_project(self) -> None:
         issue = {
             "id": "issue-id",

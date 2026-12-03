@@ -50,8 +50,12 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIn("## Change Diagrams", grill)
         self.assertLess(grill.index("## Solution\n"), grill.index("## Change Diagrams\n"))
         self.assertIn("references/change-diagrams.md", grill)
-        for signal in ("flowchart TB", "flowchart LR", "erDiagram", "classDef cambia", "mermaid-cli"):
+        for signal in ("flowchart TB", "flowchart LR", "erDiagram", "classDef cambia",
+                       "render-diagram.mjs", "codex-linear file upload"):
             self.assertIn(signal, guide)
+        scripts = ROOT / "skills" / "issue-delivery-grill" / "scripts"
+        self.assertIn("Leyenda", (scripts / "render-diagram.mjs").read_text())
+        self.assertEqual("base", json.loads((scripts / "mermaid-config.json").read_text())["theme"])
 
 
 if __name__ == "__main__":

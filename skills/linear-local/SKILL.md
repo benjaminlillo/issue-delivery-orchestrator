@@ -52,6 +52,7 @@ codex-linear issue update SFW-123 --title "SFW-123: Título" --state "In Progres
 codex-linear issue spec-approval SFW-123 --prefix turboshop
 codex-linear comment create SFW-123 --body-file /absolute/path/comment.md
 codex-linear comment list SFW-123
+codex-linear file upload /absolute/path/diagram.png
 codex-linear project get "<project name, URL, slug ID or ID>"
 codex-linear project issues "<project>"
 codex-linear project update-content "<project>" \

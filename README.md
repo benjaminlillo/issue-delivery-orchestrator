@@ -162,11 +162,13 @@ These steps follow the official
 
 ## Change diagrams in the spec
 
-Every spec has a `Change Diagrams` section with Mermaid diagrams, which Linear renders: components
-when code changes, architecture when pieces are added or infrastructure changes, and entity
-relationship when database models change. Each shows the current state with the changes marked
-(`· cambia`, `· sale`, `· nuevo`) and then the new state. Grill renders them with mermaid-cli before
-presenting the spec. See [change diagrams](skills/issue-delivery-grill/references/change-diagrams.md).
+Every spec has a `Change Diagrams` section: components when code changes, architecture when pieces
+are added or infrastructure changes, and entity relationship when database models change. Each
+shows the current state with the changes colored and then the new state. Grill writes them in
+Mermaid, renders them with `skills/issue-delivery-grill/scripts/render-diagram.mjs` (fixed theme,
+title and color legend), uploads the PNGs with `codex-linear file upload` and keeps the Mermaid
+source folded under the images. See
+[change diagrams](skills/issue-delivery-grill/references/change-diagrams.md).
 
 ## UI prototype in Grill
 

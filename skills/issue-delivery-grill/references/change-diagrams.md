@@ -1,7 +1,9 @@
 # Diagramas de cambio
 
 Sirven para que el usuario entienda el cambio de un vistazo, antes de leer el resto del spec. Van en
-la sección `## Change Diagrams`, en Mermaid, que Linear dibuja a partir de bloques ```` ```mermaid ````.
+la sección `## Change Diagrams` como imágenes con un estilo fijo y una leyenda de colores. Se
+escriben en Mermaid, se dibujan con `scripts/render-diagram.mjs` y se suben a Linear. El código
+Mermaid queda en el spec, plegado, para poder editarlo.
 
 ## Qué diagramas
 
@@ -17,17 +19,15 @@ escribir `None` bajo la sección.
 
 ## Dos diagramas por tipo
 
-1. **Actual, con los cambios marcados.** El estado de hoy, verificado en el código, con marcas sobre
-   lo que cambia:
-   - Sufijo `· cambia` y clase `cambia`: el elemento existe y se modifica.
-   - Sufijo `· sale` y clase `sale`: el elemento existe y se elimina.
-   - Sufijo `· nuevo` y clase `entra`, con borde y flecha punteados: lo que se agrega, conectado al
-     punto donde se engancha.
+1. **Actual con cambios.** El estado de hoy, verificado en el código, con cada elemento coloreado
+   según lo que le pasa: `cambia` (se modifica), `sale` (se elimina) o `entra` (se agrega,
+   conectado con flecha punteada al punto donde se engancha). Lo que no cambia usa `base`.
+2. **Nuevo.** El estado final. Lo agregado conserva `entra` para reconocerlo y lo eliminado ya no
+   aparece.
 
-   Usar esas palabras y no símbolos como ✎ o ✕: algunos visores no tienen la fuente y los muestran
-   como cuadros vacíos.
-2. **Nuevo.** El estado final, sin marcas, para leerlo tal como quedará. Los elementos nuevos
-   conservan la clase `entra` para reconocerlos.
+La leyenda la agrega el script: no dibujarla dentro del diagrama ni repetir la marca en el texto de
+los nodos. Lo nuevo y lo que sale también llevan borde punteado, para que se distingan sin depender
+del color.
 
 ## Estilo
 
@@ -36,95 +36,134 @@ escribir `None` bajo la sección.
 - Orden de profundidad: de arriba hacia abajo (`TB`) del punto de entrada a los datos, por ejemplo
   pantalla → app → módulo → servicio → repositorio → base. En arquitectura, de izquierda a derecha
   (`LR`) en el sentido del tráfico: usuario → borde → servicio → datos y terceros.
+- Nodos redondeados: `A("Nombre")`. Bases de datos con `A[("Nombre")]`.
 - Agrupar con `subgraph` por app, servicio o cuenta, con id corto y título entre comillas
   (`subgraph api["shops-backend"]`). No anidar más de dos niveles.
 - Una flecha entre grupos va de grupo a grupo (`app -->|"POST /quotes"| api`), no entre nodos de
   grupos distintos: así no atraviesa el título del grupo. Rotularla con la llamada o el canal.
 - Flechas en un solo sentido, sin cruces. Si dos flechas se cruzan, reordenar los nodos.
-- Etiquetas cortas con el nombre real del código o del recurso. Rótulo en las flechas sólo si
-  aporta (por ejemplo `HTTP`, `cola`, `FK`).
-- No usar otros colores, íconos ni estilos que las tres clases de marca.
+- Etiquetas cortas con el nombre real del código o del recurso.
+- No usar otros colores, íconos ni estilos que las cuatro clases de abajo. El tema, la fuente y el
+  espaciado los fija `scripts/mermaid-config.json`; no agregar bloques `%%{init}%%`.
 
-Definir las clases así en cada `flowchart`:
+Empezar cada diagrama con estas clases y asignar una a cada nodo con `:::clase`:
 
 ```text
-classDef cambia fill:#fff4d6,stroke:#d4a017,color:#000
-classDef sale fill:#fde2e2,stroke:#c0392b,color:#000,stroke-dasharray:4 3
-classDef entra fill:#e3f6e8,stroke:#2e8b57,color:#000,stroke-dasharray:4 3
+classDef base fill:#ffffff,stroke:#cbd5e1,stroke-width:1px,color:#0f172a
+classDef cambia fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
+classDef entra fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d,stroke-dasharray:5 4
+classDef sale fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d,stroke-dasharray:5 4
 ```
 
-En `erDiagram` no hay clases de nodo confiables en Linear. Marcar con el comentario de cada
-atributo (`"cambia: pasa a nullable"`, `"nuevo"`, `"sale"`), y una entidad nueva con un primer
-atributo `string marca "entidad nueva"`.
+En `erDiagram`, las clases van al final y se asignan en la entidad (`QUOTE:::cambia { ... }`). El
+comentario del atributo dice qué cambia en él (`"cambia: pasa a nullable"`, `"nuevo"`, `"sale"`).
 
-## Ejemplo de componentes
+## Ejemplos
 
-````md
-### Componentes
-
-Actual, con los cambios marcados:
+Componentes, actual con cambios:
 
 ```mermaid
 flowchart TB
-  classDef cambia fill:#fff4d6,stroke:#d4a017,color:#000
-  classDef sale fill:#fde2e2,stroke:#c0392b,color:#000,stroke-dasharray:4 3
-  classDef entra fill:#e3f6e8,stroke:#2e8b57,color:#000,stroke-dasharray:4 3
+  classDef base fill:#ffffff,stroke:#cbd5e1,stroke-width:1px,color:#0f172a
+  classDef cambia fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
+  classDef entra fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d,stroke-dasharray:5 4
+  classDef sale fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d,stroke-dasharray:5 4
   subgraph app["shops-app"]
-    P["Pantalla de cotización · cambia"]:::cambia
+    P("Pantalla de cotización"):::cambia
   end
   subgraph api["shops-backend"]
-    C["QuotesController · cambia"]:::cambia --> S[QuotesService]
-    S --> R[QuotesRepository]
-    N["QuoteNotifier · nuevo"]:::entra
+    C("QuotesController"):::cambia --> S("QuotesService"):::base
+    S --> R("QuotesRepository"):::base
+    S -.-> N("QuoteNotifier"):::entra
+    S --> L("LegacyMailer"):::sale
   end
   app -->|"POST /quotes"| api
-  S -.-> N
 ```
 
-Nuevo:
+Arquitectura, actual con cambios:
 
 ```mermaid
-flowchart TB
-  classDef entra fill:#e3f6e8,stroke:#2e8b57,color:#000,stroke-dasharray:4 3
-  subgraph app["shops-app"]
-    P[Pantalla de cotización]
+flowchart LR
+  classDef base fill:#ffffff,stroke:#cbd5e1,stroke-width:1px,color:#0f172a
+  classDef cambia fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
+  classDef entra fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d,stroke-dasharray:5 4
+  classDef sale fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d,stroke-dasharray:5 4
+  U("Taller"):::base -->|HTTPS| CF("Cloudflare"):::base
+  subgraph prd["AWS producción"]
+    ALB("prd-alb"):::base --> SA("ECS shops-app"):::base
+    SA -->|"Service Connect"| SB("ECS shops-backend"):::cambia
+    SB --> DB[("RDS prd-db · shops")]:::base
+    SB -.-> Q("SQS quote-notifications"):::entra
+    Q -.-> W("ECS shops-notifier"):::entra
   end
-  subgraph api["shops-backend"]
-    C[QuotesController] --> S[QuotesService]
-    S --> R[QuotesRepository]
-    S --> N[QuoteNotifier]:::entra
-  end
-  app -->|"POST /quotes"| api
+  CF --> ALB
+  W -.-> SES("SES"):::entra
 ```
-````
 
-## Ejemplo de entidad relación
+Entidad relación, actual con cambios:
 
-````md
 ```mermaid
 erDiagram
   WORK_ORDER ||--o{ QUOTE : tiene
   QUOTE ||--o{ QUOTE_NOTIFICATION : genera
-  QUOTE {
+  QUOTE_LEGACY_LOG }o--|| QUOTE : registra
+  WORK_ORDER:::base {
+    uuid id
+  }
+  QUOTE:::cambia {
     uuid id
     string status "cambia: suma estado sent"
   }
-  QUOTE_NOTIFICATION {
-    string marca "entidad nueva"
+  QUOTE_NOTIFICATION:::entra {
     uuid id
-    uuid quote_id "nuevo: FK a QUOTE"
+    uuid quote_id "FK a QUOTE"
   }
-```
-````
-
-## Validar antes de presentar
-
-Cada diagrama debe dibujarse sin errores. Guardarlo en un archivo temporal fuera del repositorio y
-renderizarlo:
-
-```bash
-npx -y @mermaid-js/mermaid-cli -i <diagrama>.mmd -o <diagrama>.png
+  QUOTE_LEGACY_LOG:::sale {
+    uuid id
+  }
+  classDef base fill:#ffffff,stroke:#cbd5e1,color:#0f172a
+  classDef cambia fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
+  classDef entra fill:#dcfce7,stroke:#16a34a,stroke-width:2px,stroke-dasharray:5 4,color:#14532d
+  classDef sale fill:#fee2e2,stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 4,color:#7f1d1d
 ```
 
-Mirar el PNG y corregir solapamientos, cruces o etiquetas cortadas. Si `npx` no tiene red, revisar
-la sintaxis contra los ejemplos de este archivo y decirlo al presentar el spec.
+## Dibujar, revisar y publicar
+
+1. Guardar cada diagrama como `.mmd` en un directorio ignorado: el del run, o fuera del repositorio
+   si no hay run.
+2. Dibujarlo:
+
+   ```bash
+   node <grill>/scripts/render-diagram.mjs <diagrama>.mmd <diagrama>.png --title "Componentes · actual con cambios"
+   ```
+
+   Usa `npx @mermaid-js/mermaid-cli@12` con `mermaid-config.json` y Chrome (`google-chrome`, o
+   `CHROME_BIN`). Agrega el título y la leyenda.
+3. Mirar el PNG. Corregir solapamientos, cruces, etiquetas cortadas o nodos de más, y volver a
+   dibujar.
+4. Subirlo con `codex-linear file upload <diagrama>.png` y usar el `assetUrl` que devuelve.
+5. En el spec, por cada diagrama:
+
+   ````md
+   ### Componentes
+
+   ![Componentes · actual con cambios](<assetUrl>)
+
+   ![Componentes · nuevo](<assetUrl>)
+
+   +++ Fuente Mermaid
+
+   ```mermaid
+   <código del diagrama actual>
+   ```
+
+   ```mermaid
+   <código del diagrama nuevo>
+   ```
+
+   +++
+   ````
+
+Si no se puede dibujar (sin red para `npx` o sin Chrome), dejar sólo los bloques Mermaid sin plegar,
+que Linear dibuja con su propio estilo, y decirlo al presentar el spec. Un cambio en un diagrama
+obliga a dibujarlo y subirlo de nuevo.
