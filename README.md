@@ -160,6 +160,16 @@ These steps follow the official
 [Codex plugin packaging](https://developers.openai.com/plugins/build/plugins) and
 [plugin usage](https://learn.chatgpt.com/docs/plugins) guidance.
 
+## Change diagrams in the spec
+
+Every spec has a `Change Diagrams` section: components when code changes, architecture when pieces
+are added or infrastructure changes, and entity relationship when database models change. Each
+shows the current state with the changes colored and then the new state. Grill writes them in
+Mermaid, renders them with `skills/issue-delivery-grill/scripts/render-diagram.mjs` (fixed theme,
+title and color legend), uploads the PNGs with `codex-linear file upload` and keeps the Mermaid
+source folded under the images. See
+[change diagrams](skills/issue-delivery-grill/references/change-diagrams.md).
+
 ## UI prototype in Grill
 
 When a change has UI stories, Grill builds a cheap HTML mock in the run directory that copies the

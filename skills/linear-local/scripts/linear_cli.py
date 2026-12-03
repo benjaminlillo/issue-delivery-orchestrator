@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import mimetypes
 import os
 import re
 import sys
@@ -668,6 +669,39 @@ def _spec_approval(args: argparse.Namespace, credential: Credential) -> dict[str
     }
 
 
+def _file_upload(args: argparse.Namespace, credential: Credential) -> dict[str, Any]:
+    """Upload a local file to Linear and return the asset URL to embed in Markdown."""
+    _verify_identity(credential)
+    path = Path(args.file).expanduser()
+    if not path.is_file():
+        raise LinearCliError(f"File not found: {path}")
+    content_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    query = """
+    mutation CodexLinearFileUpload($contentType: String!, $filename: String!, $size: Int!) {
+      fileUpload(contentType: $contentType, filename: $filename, size: $size) {
+        success
+        uploadFile { uploadUrl assetUrl headers { key value } }
+      }
+    }
+    """
+    payload = _graphql(
+        credential, query, {"contentType": content_type, "filename": path.name, "size": path.stat().st_size}
+    ).get("fileUpload", {})
+    upload = payload.get("uploadFile") or {}
+    if not payload.get("success") or not upload.get("uploadUrl") or not upload.get("assetUrl"):
+        raise LinearCliError(f"Linear fileUpload failed for {path.name}")
+    headers = {item["key"]: item["value"] for item in upload.get("headers", [])}
+    headers.setdefault("Content-Type", content_type)
+    headers.setdefault("Cache-Control", "public, max-age=31536000")
+    request = urllib.request.Request(upload["uploadUrl"], data=path.read_bytes(), headers=headers, method="PUT")
+    try:
+        with urllib.request.urlopen(request, timeout=60):
+            pass
+    except urllib.error.URLError as error:
+        raise LinearCliError(f"Linear upload failed for {path.name}: {error}") from error
+    return {"file": str(path), "assetUrl": upload["assetUrl"]}
+
+
 def _request(args: argparse.Namespace, credential: Credential) -> dict[str, Any]:
     try:
         payload = json.loads(Path(args.file).expanduser().read_text(encoding="utf-8"))
@@ -743,6 +777,11 @@ def _parser() -> argparse.ArgumentParser:
     milestone_update.add_argument("--name")
     milestone_update.add_argument("--description-file")
 
+    file_command = commands.add_parser("file")
+    file_commands = file_command.add_subparsers(dest="file_command", required=True)
+    file_upload = file_commands.add_parser("upload")
+    file_upload.add_argument("file")
+
     comment = commands.add_parser("comment")
     comment_commands = comment.add_subparsers(dest="comment_command", required=True)
     comment_create = comment_commands.add_parser("create")
@@ -799,6 +838,8 @@ def _run(args: argparse.Namespace) -> Any:
         if args.project_command == "milestone-update":
             return _project_milestone_update(args, credential)
         return _project_update_content(args, credential)
+    if args.command == "file":
+        return _file_upload(args, credential)
     if args.command == "comment":
         if args.comment_command == "list":
             return _comment_list(args, credential)
