@@ -170,6 +170,15 @@ title and color legend), uploads the PNGs with `codex-linear file upload` and ke
 source folded under the images. See
 [change diagrams](skills/issue-delivery-grill/references/change-diagrams.md).
 
+## Mobile apps on Conductor Cloud
+
+Conductor sandboxes have no KVM, so native mobile apps cannot run in an emulator there. Runs build
+and test Android locally, and do the final UI review and demo once, in the app's Expo EAS workflow:
+a temporary `cloudflared` tunnel exposes the run's backend, Maestro flows run on an EAS emulator
+with `record_screen`, and the run downloads the screenshots and video. Needs `EXPO_TOKEN`. EAS is
+billed, so the run launches the workflow at most three times. See
+[mobile EAS review](skills/issue-delivery-orchestrator/references/mobile-eas-review.md).
+
 ## UI prototype in Grill
 
 When a change has UI stories, Grill builds a cheap HTML mock in the run directory that copies the

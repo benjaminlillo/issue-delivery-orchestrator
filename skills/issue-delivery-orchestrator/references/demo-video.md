@@ -13,6 +13,10 @@ La demo es para que el usuario vea el resultado; no reemplaza las capturas ni ap
 En `manual-runtime` se permite automatizar el navegador para esta grabación sin completar Computer
 Use. Las restricciones de reviewer de las otras etapas siguen vigentes.
 
+En una app móvil nativa en `conductor-cloud`, la demo es el video que graba el workflow de EAS:
+seguir [mobile-eas-review.md](mobile-eas-review.md) y entregar ese video como indica "Grabar y
+entregar".
+
 ## Precargar el flujo
 
 Antes de activar la grabación, recorrer sin grabar el flujo completo de la demo sobre el mismo
