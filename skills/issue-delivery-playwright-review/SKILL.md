@@ -15,6 +15,9 @@ diff, los commits ni el código de la implementación para decidir qué probar; 
 usuario. Dirigir logs y salidas extensas a archivos del run y devolver al principal sólo
 veredicto, findings y rutas de evidencia.
 
+Las historias de una app móvil nativa no se revisan aquí: van por
+[mobile-eas-review.md](../issue-delivery-orchestrator/references/mobile-eas-review.md).
+
 ## Preflight
 
 1. Exigir runtime ID, URLs locales, historias `UI`, resultados esperados, worktree, run ID y SHA
