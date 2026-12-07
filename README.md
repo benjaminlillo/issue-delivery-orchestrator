@@ -172,11 +172,13 @@ source folded under the images. See
 
 ## Mobile apps on Conductor Cloud
 
-Conductor sandboxes have no KVM, so native mobile apps cannot run in an emulator there. Runs build
-and test Android locally, and do the final UI review and demo once, in the app's Expo EAS workflow:
-a temporary `cloudflared` tunnel exposes the run's backend, Maestro flows run on an EAS emulator
-with `record_screen`, and the run downloads the screenshots and video. Needs `EXPO_TOKEN`. EAS is
-billed, so the run launches the workflow at most three times. See
+Conductor sandboxes are Linux without KVM: they cannot run an Android emulator or compile iOS. Runs
+build and test Android locally. For iOS they may launch a capped number of EAS simulator builds just
+to check that it compiles (5 per run unless the spec sets another cap), after running everything the
+sandbox can. The final UI review and demo run once per platform in the app's EAS workflows: a
+temporary `cloudflared` tunnel exposes the run's backend, Maestro runs on an EAS emulator or
+simulator with `record_screen`, and the run resets the local database between platforms. Needs
+`EXPO_TOKEN`. At most three final-review runs per platform. See
 [mobile EAS review](skills/issue-delivery-orchestrator/references/mobile-eas-review.md).
 
 ## UI prototype in Grill

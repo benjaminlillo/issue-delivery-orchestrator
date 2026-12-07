@@ -457,8 +457,10 @@ Ejecutar esta sección sólo con `handoffMode=full`.
 
 Las historias de una app móvil nativa no se revisan con el navegador. En `conductor-cloud`, su
 revisión UI y su demo se hacen en Expo EAS según
-[mobile-eas-review.md](references/mobile-eas-review.md), una vez al final y cuidando la cuota. En
-otros modos, bloquear esas historias y pedir una decisión al usuario.
+[mobile-eas-review.md](references/mobile-eas-review.md), una vez al final por plataforma y
+cuidando la cuota. Esa misma referencia fija los builds de iOS que Implement puede lanzar en EAS
+para comprobar que compila. En otros modos, bloquear esas historias y pedir una decisión al
+usuario.
 
 1. Inicializar un runtime persistente:
 
