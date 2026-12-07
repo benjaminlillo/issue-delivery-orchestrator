@@ -57,6 +57,17 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIn("Leyenda", (scripts / "render-diagram.mjs").read_text())
         self.assertEqual("base", json.loads((scripts / "mermaid-config.json").read_text())["theme"])
 
+    def test_runs_implement_and_verify_the_approved_change_diagrams(self):
+        implement = (ROOT / "skills" / "issue-delivery-implement" / "SKILL.md").read_text()
+        refactor = (ROOT / "skills" / "issue-delivery-orchestrator" / "references" / "refactor-review.md").read_text()
+        orchestrator = (ROOT / "skills" / "issue-delivery-orchestrator" / "SKILL.md").read_text()
+
+        self.assertIn("`Change Diagrams` aprobada como requisito", implement)
+        self.assertIn("## Gate de conformidad con los diagramas aprobados", refactor)
+        self.assertLess(refactor.index("## Gate de conformidad arquitectónica"),
+                        refactor.index("## Gate de conformidad con los diagramas aprobados"))
+        self.assertIn("la fuente Mermaid de `Change Diagrams`", orchestrator)
+
 
 if __name__ == "__main__":
     unittest.main()

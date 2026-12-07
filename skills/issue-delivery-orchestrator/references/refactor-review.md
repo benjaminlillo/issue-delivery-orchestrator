@@ -66,6 +66,27 @@ refactors vecinos. Este gate no amplía el allowlist: sólo una violación concr
 permite modificar un archivo externo; cualquier otra reparación que lo requiera pasa a
 `NEEDS_USER_DECISION`.
 
+## Gate de conformidad con los diagramas aprobados
+
+Ejecutar este gate después del de conformidad arquitectónica, sobre el estado final de la branch.
+Leer la fuente Mermaid de cada diagrama del estado nuevo en `Change Diagrams` del spec aprobado.
+Si el spec no tiene esa sección o dice `None`, registrar `PASS` con ese motivo y seguir.
+
+- **Componentes.** Por cada nodo, ubicar su archivo y comprobar nombre exacto, tipo y contenedor.
+  Comprobar que los nodos que salen ya no existen y que cada flecha corresponde a una dependencia
+  real en el código. Una pieza nueva que el diagrama no muestra y que cambia la estructura aprobada
+  (un módulo, servicio o controlador nuevo) también es un hallazgo.
+- **Entidad relación.** Comparar entidades y migraciones del diff con tablas, columnas y relaciones
+  del diagrama.
+- **Arquitectura.** Comprobar que los recursos y conexiones nuevos estén declarados en el
+  repositorio. Lo que vive fuera del repositorio se registra como no verificable aquí, sin bloquear.
+
+Clasificar cada diferencia con las mismas decisiones del gate anterior: `FIX` si el código se
+desvió y puede alinearse sin cambiar comportamiento ni scope; `NEEDS_USER_DECISION` si el diagrama
+contradice una regla del repositorio o alinearlo cambia una decisión aprobada; `OUT_OF_SCOPE` si la
+diferencia ya existía y el run no la tocó. Registrar en el recibo cada nodo con su archivo y su
+resultado.
+
 ## Gate de capas
 
 ### Controllers
