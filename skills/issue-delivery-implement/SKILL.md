@@ -28,7 +28,18 @@ Leer [validation.md](references/validation.md) antes de calcular o ejecutar vali
 5. Tratar las `Architecture Constraints` aprobadas como contrato vinculante. Si el pedido o el spec
    contradicen una regla aplicable del repositorio o una fuente arquitectónica citada, no editar. Devolver
    `NEEDS_USER_DECISION` con las fuentes en conflicto.
-6. Ante cualquier otra duda, aplicar [decision-policy.md](../issue-delivery-orchestrator/references/decision-policy.md): deducir la respuesta del spec,
+6. Tratar la sección `Change Diagrams` aprobada como requisito de diseño. Leer la fuente Mermaid
+   del estado nuevo de cada diagrama, no la imagen:
+   - Componentes: cada nodo existe con ese nombre exacto, ese tipo (`Nombre | tipo`) y dentro del
+     contenedor indicado (app y módulo, ruta o carpeta); lo marcado como que sale se elimina; cada
+     flecha corresponde a una dependencia real (import, inyección, llamada HTTP o evento).
+   - Entidad relación: tablas, columnas y relaciones como en el diagrama, mediante migración.
+   - Arquitectura: los recursos y conexiones nuevos quedan declarados donde el repositorio los
+     define (Terraform, workflows, configuración de la app).
+
+   Si cumplir el diagrama contradice una regla del repositorio o el código real lo hace imposible,
+   no improvisar otra estructura: devolver `NEEDS_USER_DECISION` con el nodo y el motivo.
+7. Ante cualquier otra duda, aplicar [decision-policy.md](../issue-delivery-orchestrator/references/decision-policy.md): deducir la respuesta del spec,
    su tabla `Pre-resolved questions`, las reglas y los flujos parecidos de la app, y decidir.
    Devolver `NEEDS_USER_DECISION` sólo en los casos que esa política lista. Devolver al principal
    cada decisión tomada, con su fuente, para el registro del run.

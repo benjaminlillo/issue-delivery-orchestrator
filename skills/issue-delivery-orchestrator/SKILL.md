@@ -294,7 +294,8 @@ Leer [refactor-review.md](references/refactor-review.md) completamente. Revisar 
 implementación contra las reglas aplicables del repositorio y ejecutar cada gate de esa referencia.
 
 - Ejecutar primero el gate de conformidad arquitectónica contra el spec aprobado, sus
-  `Architecture Constraints`, las reglas del repositorio, ADRs aceptados y documentación citada.
+  `Architecture Constraints`, las reglas del repositorio, ADRs aceptados y documentación citada, y
+  después el gate de conformidad con los diagramas aprobados de `Change Diagrams`.
 - Clasificar cada hallazgo como `PASS`, `FIX`, `NEEDS_USER_DECISION` u `OUT_OF_SCOPE`. Reparar sólo
   los `FIX`; si existe `NEEDS_USER_DECISION`, registrar `block --decision` y pausar sin completar
   Refactor.
@@ -342,8 +343,9 @@ incluya. No usar el historial de esta conversación como fuente de la revisión.
    `stage-plan --phase local-review`. Usar `single-agent` sólo si el host no puede lanzar
    subagentes, y registrarlo. No crear otro worktree ni otra sesión de Conductor.
 2. Pasar como objetivo la branch del run con base `origin/<target>`. En el bloque de alcance, como
-   spec, pegar el spec aprobado completo y los tickets, incluidos `Architecture Constraints` y
-   `User Experience Acceptance`, para que el carril de spec contraste cada criterio con el código.
+   spec, pegar el spec aprobado completo y los tickets, incluidos `Architecture Constraints`,
+   `User Experience Acceptance` y la fuente Mermaid de `Change Diagrams`, para que el carril de spec
+   contraste cada criterio y cada pieza de los diagramas aprobados con el código.
    En "Already run", listar las validaciones del run con su resultado.
 3. `review-pr` es de sólo lectura y deja su reporte en `.context/reviews/<slug>.md`.
 4. Disponer cada hallazgo:
