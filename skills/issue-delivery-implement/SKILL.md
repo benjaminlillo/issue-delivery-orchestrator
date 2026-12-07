@@ -58,7 +58,10 @@ Leer [validation.md](references/validation.md) antes de calcular o ejecutar vali
 ## Validar
 
 1. Calcular el delta del ticket desde su SHA inicial, incluyendo archivos creados, modificados, renombrados y eliminados.
-2. Ejecutar todos los comandos declarados en `## Validation`.
+2. Ejecutar todos los comandos declarados en `## Validation`. En una app iOS nativa en
+   `conductor-cloud`, el sandbox no compila iOS: comprobarlo con los builds de EAS de
+   [mobile-eas-review.md](../issue-delivery-orchestrator/references/mobile-eas-review.md), dentro de
+   su tope y después de correr todo lo que sí corre en el sandbox.
 3. Usar el mecanismo existente del repositorio para calcular proyectos o paquetes afectados por ese
    delta y sus dependientes. En un workspace Nx, aplicar el procedimiento de `validation.md`.
 4. Ejecutar typecheck sólo para proyectos afectados que lo expongan.
