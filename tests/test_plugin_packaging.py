@@ -68,6 +68,13 @@ class PluginPackagingTests(unittest.TestCase):
                         refactor.index("## Gate de conformidad con los diagramas aprobados"))
         self.assertIn("la fuente Mermaid de `Change Diagrams`", orchestrator)
 
+    def test_request_review_marks_the_conductor_workspace(self):
+        orchestrator = (ROOT / "skills" / "issue-delivery-orchestrator" / "SKILL.md").read_text()
+        section = orchestrator[orchestrator.index("## Pedir review"):orchestrator.index("## Review humano posterior")]
+
+        self.assertIn('--name "[R] <nombre actual>"', section)
+        self.assertIn("si todavía no empieza con `[R] `", section)
+
 
 if __name__ == "__main__":
     unittest.main()
