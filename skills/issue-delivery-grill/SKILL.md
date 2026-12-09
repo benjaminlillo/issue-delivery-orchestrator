@@ -7,6 +7,10 @@ description: Relentlessly interview the user and inspect the repository to refin
 
 In an autonomous run (`autonomy: autonomous` in `status`), follow [autonomous-mode.md](../issue-delivery-orchestrator/references/autonomous-mode.md) instead of asking or waiting for approval.
 
+Write every message to the user, question, publication note and Linear comment in Spanish, even
+though this skill is written in English. Code identifiers, commands and canonical headings stay as
+they are.
+
 ## Own the spec, not its destination
 
 Own the interview, repository research, decision quality, and final spec body. Do not create
