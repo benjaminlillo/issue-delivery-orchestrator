@@ -798,6 +798,12 @@ Nunca agregar la label ni asignar revisores a mano.
    porque no se asignó revisor, revisar el run de la action (`gh run list --event pull_request`
    y `gh run view <id> --log-failed`) e informar la causa. Volver a ejecutar `request-review` sólo
    si la action sigue en cola o corriendo.
+4. En `conductor-cloud`, una vez asignado el revisor, anteponer `[R] ` al nombre del workspace para
+   que el usuario vea qué runs esperan una review externa para mergearse. Leer el nombre actual con
+   `conductor --json workspace get "$CONDUCTOR_WORKSPACE_ID"` y, si todavía no empieza con `[R] `,
+   ejecutar `conductor workspace rename "$CONDUCTOR_WORKSPACE_ID" --name "[R] <nombre actual>"`.
+   Confirmarlo con otro `workspace get`. No agregar el prefijo si no se asignó revisor. Si el rename
+   falla, informarlo sin bloquear el run.
 
 En `manual-runtime` no hay PR: ejecutar `lessons-learned` cuando el usuario dé por terminada la
 tarea.
