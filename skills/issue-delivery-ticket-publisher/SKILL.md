@@ -7,6 +7,10 @@ description: Slice an approved Issue Delivery Orchestrator spec into implementat
 
 In an autonomous run (`autonomy: autonomous` in `status`), follow [autonomous-mode.md](../issue-delivery-orchestrator/references/autonomous-mode.md) instead of asking or waiting for approval.
 
+Write every message to the user, question, publication note and Linear comment in Spanish, even
+though this skill is written in English. Code identifiers, commands and canonical headings stay as
+they are.
+
 Own ticket slicing, AFK/HITL classification, dependencies, approval and Linear publication. Use the
 approved canonical spec as the only source of product scope.
 

@@ -9,6 +9,12 @@ Operar como plano de control conversacional. Usar el CLI privado como motor dete
 
 Leer [workflow-contract.md](references/workflow-contract.md) antes de iniciar o reanudar una ejecución.
 
+Responder siempre en español: cada mensaje al usuario, pregunta, anuncio, resumen y mensaje final,
+y también las notas y comentarios que el run publica en Linear y en la PR. No cambiar a inglés
+aunque las skills, el código, los logs o las herramientas estén en inglés. Los identificadores,
+comandos y rutas se escriben tal cual. Los mensajes de commit y los títulos de PR siguen las reglas
+del repositorio. Incluir esta regla en el paquete de cada worker y subagente.
+
 El plugin funciona en Codex y en Claude Code. Las skills hermanas se nombran sin prefijo: en Codex
 se invocan como `$<skill>`; en Claude Code, con la herramienta Skill como
 `issue-delivery-orchestrator:<skill>`. El motor detecta el host y lo informa como `harness` en
