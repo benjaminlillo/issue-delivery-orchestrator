@@ -208,6 +208,10 @@ Después del grill, toda duda de cualquier etapa se resuelve con
 los casos que esa política lista. Incluirla en el paquete de cada worker. El principal registra en
 `decisions.md` las decisiones que devuelven los workers y las suyas.
 
+Si el mensaje inicial trae `Canal del PM`, el run no espera al usuario: cada pregunta, aprobación o
+`--decision` que iría al usuario se le envía al PM como indica
+[pm-channel.md](references/pm-channel.md).
+
 En el principal y en todo worker, dirigir la salida extensa de tests, builds, Playwright, traces y
 logs a archivos bajo `.local-runtime/issue-delivery-orchestrator/<run-id>/logs/` y leer sólo el
 resumen y las fallas (por ejemplo, las últimas líneas o los tests fallidos). No volcar al contexto

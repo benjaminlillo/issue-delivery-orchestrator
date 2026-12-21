@@ -75,6 +75,19 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIn('--name "[R] <nombre actual>"', section)
         self.assertIn("si todavía no empieza con `[R] `", section)
 
+    def test_pm_channel_routes_user_questions_to_the_pm_session(self):
+        references = ROOT / "skills" / "issue-delivery-orchestrator" / "references"
+        channel = (references / "pm-channel.md").read_text()
+        orchestrator = (ROOT / "skills" / "issue-delivery-orchestrator" / "SKILL.md").read_text()
+        policy = (references / "decision-policy.md").read_text()
+
+        self.assertIn("Canal del PM: workspace <workspaceId>", channel)
+        self.assertIn("Pregunta del run IDO <ISSUE> (sesión <$CONDUCTOR_SESSION_ID>):", channel)
+        self.assertIn("Aviso del run IDO <ISSUE>:", channel)
+        self.assertIn("conductor message create --session", channel)
+        self.assertIn("[pm-channel.md](references/pm-channel.md)", orchestrator)
+        self.assertIn("[pm-channel.md](pm-channel.md)", policy)
+
 
 if __name__ == "__main__":
     unittest.main()
