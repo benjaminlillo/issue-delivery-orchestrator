@@ -66,6 +66,10 @@ class ReviewFilterTests(unittest.TestCase):
                     "issue_delivery_orchestrator.review.review_snapshot",
                     return_value={"headSha": "abc", "botGeneralComments": []},
                 ),
+                patch(
+                    "issue_delivery_orchestrator.review.follow_failed_review",
+                    return_value=None,
+                ),
             ):
                 result = wait_for_quiet_review(
                     state,

@@ -46,6 +46,10 @@ New pull requests are created ready for review, never as drafts, without a revie
 reviewer. A reused draft PR is marked ready by `ensure-pr`. The reviewer is requested only when the
 user asks, through `request-review`.
 
+When the review bot's check fails on the current HEAD, `wait-review` asks for another attempt, up to
+three times per HEAD. The profile's `review.failedReviewRetry` sets the check, the command for each
+failure and the limit; without it, nothing is requested.
+
 ## Included skills
 
 - `$issue-delivery-orchestrator`

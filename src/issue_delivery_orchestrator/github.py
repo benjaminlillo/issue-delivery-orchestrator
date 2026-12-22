@@ -143,6 +143,9 @@ class GitHubClient:
         url = result.stdout.strip().splitlines()[-1]
         return self.view(url)
 
+    def comment(self, reference: str, body: str) -> str:
+        return run(["gh", "pr", "comment", reference, "--body", body], cwd=self.cwd).stdout.strip()
+
     def upsert_comment(self, pr_number: int, marker: str, body: str) -> str:
         existing = next(
             (comment for comment in self._issue_comments(pr_number) if marker in str(comment.get("body") or "")),

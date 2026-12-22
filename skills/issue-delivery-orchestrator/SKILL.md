@@ -583,7 +583,7 @@ python3 <plugin-root>/scripts/issue-delivery <issue> wait-review
 ```
 
 Cada ronda usa los tiempos y autores automatizados declarados por el perfil. En el perfil TurboShop,
-esperar diez minutos de quietud desde el último cambio relevante, con un máximo de veinte minutos
+esperar quince minutos de quietud desde el último cambio relevante, con un máximo de treinta minutos
 por ronda y polling cada quince segundos. Procesar sólo problemas concretos de los bots configurados;
 ignorar summaries, walkthroughs, sugerencias opcionales y comentarios humanos durante el ciclo
 automático. `wait-review` guarda un snapshot pero no consume presupuesto de reparación.
@@ -596,6 +596,28 @@ cumplimientos ni resúmenes. Si un comentario no trae blockers que procesar (por
 blockers nuevos" o sólo blockers ya reportados y resueltos), reconocerlo con
 `acknowledge-blocker --comment-id <id> --decision NONE`. Si no se puede saber si un comentario trae
 blockers, tratarlo como blocker y llevarlo a triage.
+
+Si TurboReview falla, `wait-review` pide otra review por su cuenta. Lo sabe por el check
+`TurboReview` del HEAD actual, y nunca pide encima de un reintento que el bot ya anunció:
+
+- `Code Review Failed`, la review se cayó entera: comenta `@turboreview review`, que revisa de nuevo
+  todo lo pendiente desde la última review completa.
+- `Code Review Incomplete`, falló una parte: comenta `@turboreview review-rest`, que revisa sólo los
+  archivos que quedaron sin revisar.
+
+Pide un máximo de tres veces por HEAD, contadas entre rondas; un push nuevo empieza otra cuenta. No
+comentar esos comandos a mano. Leer `reviewRetry` del snapshot:
+
+- `pending: true`: la review sigue en curso o en cola. Procesar lo que ya llegó y ejecutar otra vez
+  `wait-review`; no cerrar la revisión. Si sigue así tras cuatro rondas seguidas sobre el mismo HEAD,
+  tratarlo como `exhausted`.
+- `status: exhausted`: fallaron los tres reintentos. No pedir más ni bloquear el run por esto.
+  Continuar con el resto del feedback, decir en el mensaje final y en `notes` del blast radius que
+  TurboReview no revisó completo ese HEAD, y recomendar review externa. No presentar la PR como
+  revisada por TurboReview.
+
+Los comentarios de intentos fallidos no traen blockers: reconocerlos con `NONE`, salvo que una
+review incompleta haya publicado hallazgos, que se procesan como cualquier otro.
 
 1. Invocar `issue-delivery-blocker-triage` con el snapshot.
 2. Si una solicitud contradice spec, ticket o decisión del Grill, registrar `NEEDS_USER_DECISION` y pausar.
