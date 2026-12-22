@@ -84,6 +84,7 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIn("Canal del PM: workspace <workspaceId>", channel)
         self.assertIn("Pregunta del run IDO <ISSUE> (sesión <$CONDUCTOR_SESSION_ID>):", channel)
         self.assertIn("Aviso del run IDO <ISSUE>:", channel)
+        self.assertIn("`<nombre del workspace> · Runs`", channel)
         self.assertIn("conductor message create --session", channel)
         self.assertIn("[pm-channel.md](references/pm-channel.md)", orchestrator)
         self.assertIn("[pm-channel.md](pm-channel.md)", policy)

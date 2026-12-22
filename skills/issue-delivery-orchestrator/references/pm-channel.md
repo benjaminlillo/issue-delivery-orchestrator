@@ -14,15 +14,17 @@ Un mensaje que el usuario escribe directamente en la sesión del run gana sobre 
 
 ## Encontrar la sesión del PM
 
-La sesión del PM es la que tiene el mismo nombre que su workspace (`PM · <proyecto>` o
-`PM - <proyecto>`). Resolverla antes de cada envío, porque el PM puede cambiar de sesión:
+El PM atiende sus runs en una sesión aparte, para no mezclarlos con su conversación con el usuario.
+Se llama como su workspace más ` · Runs`, por ejemplo `PM · <proyecto> · Runs`. Resolverla antes de
+cada envío, porque puede cambiar:
 
 ```bash
 conductor --json workspace session <workspaceId>
 ```
 
-Tomar la sesión cuyo `name` sea igual al nombre del workspace. Si no hay ninguna o hay más de una,
-bloquear con `block --decision` y explicarlo en esta sesión: el usuario lo resuelve.
+Tomar la sesión cuyo `name` sea `<nombre del workspace> · Runs`. Si no existe, tomar la que se llama
+igual que el workspace. Si no hay ninguna, o hay más de una con el nombre elegido, bloquear con
+`block --decision` y explicarlo en esta sesión: el usuario lo resuelve.
 
 ## Preguntar
 
