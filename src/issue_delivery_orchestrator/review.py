@@ -10,6 +10,7 @@ from .config import settings
 from .errors import RunBlocked
 from .github import GitHubClient
 from .review_budget import review_repair_budget
+from .review_retry import PENDING, follow_failed_review
 from .state import run_root, save_state
 from .util import atomic_write_json, read_json, run
 
@@ -37,6 +38,9 @@ def wait_for_quiet_review(
         if previous_fingerprint and fingerprint != previous_fingerprint:
             quiet_since = clock()
         previous_fingerprint = fingerprint
+        retry = follow_failed_review(state, latest)
+        if retry and retry["status"] in PENDING:
+            quiet_since = clock()
         elapsed = clock() - started
         if clock() - quiet_since >= quiet_seconds or elapsed >= max_seconds:
             break
@@ -46,6 +50,8 @@ def wait_for_quiet_review(
     latest["quietWindowSeconds"] = quiet_seconds
     latest["maximumWaitSeconds"] = max_seconds
     latest["repairBudget"] = review_repair_budget(state)
+    if retry:
+        latest["reviewRetry"] = {**retry, "pending": retry["status"] in PENDING}
     atomic_write_json(path, latest)
     state["artifacts"]["latestReviewSnapshot"] = str(path.relative_to(Path(state["worktree"])))
     save_state(state)

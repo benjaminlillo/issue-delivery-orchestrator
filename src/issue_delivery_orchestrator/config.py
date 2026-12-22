@@ -49,6 +49,8 @@ class Settings:
     runtime_services_command: tuple[str, ...] = ()
     # Starts shared infrastructure (database, cache) in Conductor Cloud after the VM restarts.
     runtime_cloud_services_command: tuple[str, ...] = ()
+    # How to ask the review bot for another attempt when its check run fails.
+    failed_review_retry: dict[str, Any] | None = None
 
     @property
     def blocker_bot(self) -> str:
@@ -148,6 +150,11 @@ def settings() -> Settings:
             if "cloudServicesCommand" in runtime
             else ()
         ),
+        failed_review_retry=(
+            _failed_review_retry(_object(review, "failedReviewRetry"))
+            if "failedReviewRetry" in review
+            else None
+        ),
     )
 
 
@@ -207,6 +214,17 @@ def _blocker_bots(review: dict[str, Any]) -> tuple[str, ...]:
     else:
         values = (_required_string(review, "blockerBot"),)
     return tuple(dict.fromkeys(value.lower() for value in values))
+
+
+def _failed_review_retry(data: dict[str, Any]) -> dict[str, Any]:
+    commands = _object(data, "commands")
+    return {
+        "bot": _required_string(data, "bot").lower(),
+        "check": _required_string(data, "check"),
+        "maximumRetries": _positive_integer(data, "maximumRetries"),
+        "commands": {title: _required_string(commands, title) for title in commands},
+        "stalledCommand": _required_string(data, "stalledCommand"),
+    }
 
 
 def _positive_integer(data: dict[str, Any], key: str) -> int:

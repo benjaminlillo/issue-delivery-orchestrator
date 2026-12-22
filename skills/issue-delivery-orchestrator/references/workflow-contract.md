@@ -80,7 +80,8 @@ activos sólo los procesos del runtime final fresco para la prueba del usuario.
 - Revisión UI-reparación: 5 ciclos.
 - Review remoto: las esperas no tienen un máximo acumulado ni consumen presupuesto. TurboShop usa
   900 segundos de quietud, 1800 segundos de espera máxima por observación y polling cada 15
-  segundos. Las reparaciones remotas se autorizan en bloques de 5 `headSha` nuevos con al menos un
+  segundos. Si TurboReview falla, `wait-review` pide otra review hasta 3 veces por HEAD, sin consumir
+  presupuesto. Las reparaciones remotas se autorizan en bloques de 5 `headSha` nuevos con al menos un
   `FIX`.
 - Routing por defecto: toda branch nueva nace desde `development` y toda PR apunta a `test`.
   Sólo una instrucción explícita del prompt permite otro base o target; ambos se persisten en el run.

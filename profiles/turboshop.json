@@ -58,7 +58,17 @@
     "readyLabel": "ASSIGN_REVIEWER",
     "quietSeconds": 900,
     "maximumWaitSeconds": 1800,
-    "pollSeconds": 15
+    "pollSeconds": 15,
+    "failedReviewRetry": {
+      "bot": "turboreview",
+      "check": "TurboReview",
+      "maximumRetries": 3,
+      "commands": {
+        "Code Review Failed": "@turboreview review",
+        "Code Review Incomplete": "@turboreview review-rest"
+      },
+      "stalledCommand": "@turboreview review"
+    }
   },
   "linear": {
     "markerPrefix": "turboshop",
