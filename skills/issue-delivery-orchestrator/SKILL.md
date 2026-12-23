@@ -209,7 +209,7 @@ los casos que esa política lista. Incluirla en el paquete de cada worker. El pr
 `decisions.md` las decisiones que devuelven los workers y las suyas.
 
 Si el mensaje inicial trae `Canal del PM`, el run no espera al usuario: cada pregunta, aprobación o
-`--decision` que iría al usuario se le envía al PM como indica
+`--decision` que iría al usuario se le envía al supervisor del run como indica
 [pm-channel.md](references/pm-channel.md).
 
 En el principal y en todo worker, dirigir la salida extensa de tests, builds, Playwright, traces y

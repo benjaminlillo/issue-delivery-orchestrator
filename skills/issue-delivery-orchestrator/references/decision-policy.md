@@ -36,7 +36,7 @@ En un run interactivo, devolver `NEEDS_USER_DECISION` sólo si se cumple al meno
 En cualquier otro caso, decidir y seguir. Al preguntar, explicar por qué no se pudo deducir,
 recomendar una respuesta y agrupar las preguntas pendientes de la misma etapa en una sola pausa.
 En un run autónomo nunca se pregunta: ver [autonomous-mode.md](autonomous-mode.md).
-En un run con `Canal del PM`, se le pregunta al PM: ver [pm-channel.md](pm-channel.md).
+En un run con `Canal del PM`, se le pregunta a su supervisor: ver [pm-channel.md](pm-channel.md).
 
 ## Registro
 

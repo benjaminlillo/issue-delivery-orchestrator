@@ -81,6 +81,7 @@ class PluginPackagingTests(unittest.TestCase):
         orchestrator = (ROOT / "skills" / "issue-delivery-orchestrator" / "SKILL.md").read_text()
         policy = (references / "decision-policy.md").read_text()
 
+        self.assertIn('Canal del PM: sesión "Supervisor <ISSUE>" de este workspace', channel)
         self.assertIn("Canal del PM: workspace <workspaceId>", channel)
         self.assertIn("Pregunta del run IDO <ISSUE> (sesión <$CONDUCTOR_SESSION_ID>):", channel)
         self.assertIn("Aviso del run IDO <ISSUE>:", channel)

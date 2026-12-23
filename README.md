@@ -218,12 +218,13 @@ two extra repair blocks on its own. Each decision is recorded in the run's `deci
 
 ## Questions to the PM
 
-A run dispatched by a PM agent in `conductor-cloud` carries a `Canal del PM` line with the PM's
-workspace. The run then never waits for the user: every question, approval or `--decision` goes to
-the PM's `<workspace> · Runs` session (or the one named like its workspace) with `conductor message create`, and the run keeps
+A run dispatched by a PM agent in `conductor-cloud` carries a `Canal del PM` line that names its
+supervisor, a session in the run's own workspace that decides for the PM. The run then never waits for
+the user: every question, approval or `--decision` goes to the supervisor with
+`conductor message create`, never to another workspace, and the run keeps
 working on what does not depend on the answer. Replies starting with `Respuesta del PM` count as user
 decisions. Merging, marking the PR ready, irreversible production actions and scope changes still
-need a `Decisión del usuario` that the PM relays. The run also tells the PM when it opens its PR. See
+need a `Decisión del usuario` that the PM relays. The run also tells the supervisor when it opens its PR and when it ends. See
 [PM channel](skills/issue-delivery-orchestrator/references/pm-channel.md).
 
 ## Spec and prototype approved before the run
