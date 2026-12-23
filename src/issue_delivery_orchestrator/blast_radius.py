@@ -20,12 +20,6 @@ DECLARATION = re.compile(
 )
 HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", re.M)
 
-LEVELS = {
-    "alto": "pedir review externa",
-    "medio": "revisar tú el diff en las señales listadas; review externa opcional",
-    "bajo": "merge directo",
-}
-
 
 def assess_blast_radius(state: dict[str, Any], input_path: Path) -> dict[str, Any]:
     """Score the handed-off PR against the profile's blast radius rules and publish it last."""
@@ -84,7 +78,6 @@ def assess_blast_radius(state: dict[str, Any], input_path: Path) -> dict[str, An
 
     assessment = {
         "level": level,
-        "recommendation": LEVELS[level],
         "triggers": triggers,
         "mediumReasons": reasons,
         "judgedChecks": judged,
@@ -108,7 +101,7 @@ def assess_blast_radius(state: dict[str, Any], input_path: Path) -> dict[str, An
     path = run_root(worktree, state["runId"]) / "review" / "blast-radius.json"
     atomic_write_json(path, assessment)
     state["blastRadius"] = {
-        key: assessment[key] for key in ("level", "recommendation", "headSha", "assessedAt", "commentReference")
+        key: assessment[key] for key in ("level", "headSha", "assessedAt", "commentReference")
     }
     state.setdefault("artifacts", {})["blastRadius"] = str(path.relative_to(worktree))
     save_state(state)
@@ -323,8 +316,6 @@ def _comment(state: dict[str, Any], assessment: dict[str, Any], rules: dict[str,
     lines = [
         _marker(state),
         f"## Blast radius: {assessment['level']}",
-        "",
-        f"Recomendación: {assessment['recommendation']}.",
         "",
     ]
     if assessment["triggers"]:

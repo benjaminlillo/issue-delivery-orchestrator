@@ -11,7 +11,7 @@
 | `local-review` | HEAD integrado, spec y reglas del repositorio | Recibo `PASS` de `review-pr` para el SHA exacto |
 | `manual-revision` | Runtime y stories | Evidencia por story y findings cerrados, o espera manual sin completar la fase |
 | `pr-creation` | Commits y evidencias | PR lista para review hacia `<target>`, sin label ni revisor |
-| `review-convergence` | PR, bots y Actions | PR lista para reviewer humano |
+| `review-convergence` | PR, bots y Actions | PR con la revisión de bots cerrada |
 
 Completar una fase con:
 

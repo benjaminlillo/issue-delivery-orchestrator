@@ -61,7 +61,8 @@ Avisarle al PM, con el mismo comando y un mensaje que empiece con `Aviso del run
 - Cuando el run termina con PR: la URL de la PR, la fase y el resumen de decisiones.
 - Cuando se bloquea por un impedimento técnico (`block` sin `--decision`): la causa.
 
-El PM usa estos avisos para despachar las issues que quedan libres.
+El PM usa estos avisos para despachar las issues que quedan libres. No sugerir en ellos pedir review ni
+mergear: lo decide el usuario.
 
 ## Mensaje final
 

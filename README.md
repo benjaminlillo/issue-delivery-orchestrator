@@ -243,8 +243,8 @@ the result as the PR's last comment, replacing the previous one from the same ru
 detects migrations, changed shared-library code used by several products (following the touched
 declarations to the exported names apps import), size, touched apps, tests and SKIPs; the
 agent judges the profile's `judgedTriggers` (money, permissions and published mobile contracts in
-TurboShop) with `file:line` evidence. Any trigger means `alto` and a recommendation to ask for an
-external review; `bajo` recommends merging directly. Rules live in the profile's `blastRadius`. See
+TurboShop) with `file:line` evidence. Any trigger means `alto`. It reports risk only and never suggests asking for a
+review or merging, which the user decides. Rules live in the profile's `blastRadius`. See
 [blast radius](skills/issue-delivery-orchestrator/references/blast-radius.md).
 
 ## Repository rules

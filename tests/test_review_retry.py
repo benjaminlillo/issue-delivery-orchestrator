@@ -59,6 +59,7 @@ class FailedReviewRetryTests(unittest.TestCase):
     def test_picks_the_command_that_covers_each_failure(self):
         for title, command in (
             ("Code Review Failed", "@turboreview review"),
+            ("Code Review Interrupted", "@turboreview review"),
             ("Code Review Incomplete", "@turboreview review-rest"),
         ):
             with self.subTest(title):

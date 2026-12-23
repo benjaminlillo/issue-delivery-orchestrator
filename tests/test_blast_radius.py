@@ -111,6 +111,7 @@ class BlastRadiusTests(unittest.TestCase):
         number, marker, body = self.github.repost_comment.call_args.args
         self.assertEqual((number, marker), (7, "<!-- issue-delivery-blast-radius:run-1 -->"))
         self.assertIn("## Blast radius: bajo", body)
+        self.assertNotIn("Recomendación", body)
         self.assertEqual(self.state["blastRadius"]["level"], "bajo")
 
     def test_untested_change_across_apps_is_medium(self):

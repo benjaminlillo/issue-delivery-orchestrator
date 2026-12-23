@@ -1,7 +1,8 @@
 # Blast radius de la PR
 
-Cuando el run termina, el blast radius le dice al usuario si puede hacer merge directo o
-si conviene pedir review externa. Los criterios viven en `blastRadius` del perfil.
+Cuando el run termina, el blast radius le dice al usuario cuánto riesgo tiene la PR y por qué. Sólo
+informa: no recomienda pedir review ni mergear, porque eso lo decide el usuario. Los criterios viven en
+`blastRadius` del perfil.
 
 ## Cuándo
 
@@ -37,7 +38,7 @@ Por cada entrada de `judgedTriggers`, leer el diff y decidir si dispara. La evid
   `sales-force-app` o `warehouse-mobile`.
 
 Ante la duda, marcarlo como disparado y explicar la duda en la evidencia. Un falso alto cuesta una
-review; un falso bajo puede llegar a producción.
+lectura de más; un falso bajo puede llegar a producción.
 
 ```json
 {
@@ -56,14 +57,13 @@ python3 <plugin-root>/scripts/issue-delivery <issue> blast-radius --input <ruta-
 
 ## Nivel
 
-- `alto`: cualquier disparador. Recomienda pedir review externa.
+- `alto`: cualquier disparador.
 - `medio`: sin disparadores, pero supera `lowRiskMaxChangedLines`, toca más de `lowRiskMaxUnits`
-  apps o librerías, cambia código sin tests o tiene SKIPs. Recomienda que el usuario revise esas
-  señales; la review externa es opcional.
-- `bajo`: nada de lo anterior. Recomienda merge directo.
+  apps o librerías, cambia código sin tests o tiene SKIPs.
+- `bajo`: nada de lo anterior.
 
 ## Mensaje final
 
-Incluir el nivel, la recomendación y los disparadores o señales con su evidencia, más el link al
+Incluir el nivel y los disparadores o señales con su evidencia, más el link al
 comentario de la PR (`commentReference`). Si el comando se bloquea, informar el motivo; no publicar
 un blast radius a mano.
