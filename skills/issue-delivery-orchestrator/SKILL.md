@@ -209,7 +209,7 @@ los casos que esa política lista. Incluirla en el paquete de cada worker. El pr
 `decisions.md` las decisiones que devuelven los workers y las suyas.
 
 Si el mensaje inicial trae `Canal del PM`, el run no espera al usuario: cada pregunta, aprobación o
-`--decision` que iría al usuario se le envía al PM como indica
+`--decision` que iría al usuario se le envía al supervisor del run como indica
 [pm-channel.md](references/pm-channel.md).
 
 En el principal y en todo worker, dirigir la salida extensa de tests, builds, Playwright, traces y
@@ -602,6 +602,7 @@ Si TurboReview falla, `wait-review` pide otra review por su cuenta. Lo sabe por 
 
 - `Code Review Failed`, la review se cayó entera: comenta `@turboreview review`, que revisa de nuevo
   todo lo pendiente desde la última review completa.
+- `Code Review Interrupted`, se cortó a mitad: también comenta `@turboreview review`.
 - `Code Review Incomplete`, falló una parte: comenta `@turboreview review-rest`, que revisa sólo los
   archivos que quedaron sin revisar.
 
@@ -613,7 +614,7 @@ comentar esos comandos a mano. Leer `reviewRetry` del snapshot:
   tratarlo como `exhausted`.
 - `status: exhausted`: fallaron los tres reintentos. No pedir más ni bloquear el run por esto.
   Continuar con el resto del feedback, decir en el mensaje final y en `notes` del blast radius que
-  TurboReview no revisó completo ese HEAD, y recomendar review externa. No presentar la PR como
+  TurboReview no revisó completo ese HEAD. No presentar la PR como
   revisada por TurboReview.
 
 Los comentarios de intentos fallidos no traen blockers: reconocerlos con `NONE`, salvo que una
@@ -801,7 +802,11 @@ escritorio de Conductor con `desktop-open` según [desktop-browser.md](reference
 
 ## Pedir review
 
-Sólo cuando el usuario lo pida (por ejemplo "pide review" o "asígnale revisor"), en este orden.
+Mergear no requiere la review de una persona y pedirla lo decide el usuario. No sugerirla,
+recomendarla ni preguntar por ella en el chat, en la PR, en el blast radius ni en mensajes al PM,
+aunque el riesgo sea alto o TurboReview no haya podido revisar. Si hay un riesgo, decir cuál es.
+
+Pedirla sólo cuando el usuario lo pida (por ejemplo "pide review" o "asígnale revisor"), en este orden.
 Nunca agregar la label ni asignar revisores a mano.
 
 1. Revisar si la PR tiene conflictos con `target` (`gh pr view --json mergeable`; si dice

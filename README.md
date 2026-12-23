@@ -218,12 +218,13 @@ two extra repair blocks on its own. Each decision is recorded in the run's `deci
 
 ## Questions to the PM
 
-A run dispatched by a PM agent in `conductor-cloud` carries a `Canal del PM` line with the PM's
-workspace. The run then never waits for the user: every question, approval or `--decision` goes to
-the PM's `<workspace> · Runs` session (or the one named like its workspace) with `conductor message create`, and the run keeps
+A run dispatched by a PM agent in `conductor-cloud` carries a `Canal del PM` line that names its
+supervisor, a session in the run's own workspace that decides for the PM. The run then never waits for
+the user: every question, approval or `--decision` goes to the supervisor with
+`conductor message create`, never to another workspace, and the run keeps
 working on what does not depend on the answer. Replies starting with `Respuesta del PM` count as user
 decisions. Merging, marking the PR ready, irreversible production actions and scope changes still
-need a `Decisión del usuario` that the PM relays. The run also tells the PM when it opens its PR. See
+need a `Decisión del usuario` that the PM relays. The run also tells the supervisor when it opens its PR and when it ends. See
 [PM channel](skills/issue-delivery-orchestrator/references/pm-channel.md).
 
 ## Spec and prototype approved before the run
@@ -243,8 +244,8 @@ the result as the PR's last comment, replacing the previous one from the same ru
 detects migrations, changed shared-library code used by several products (following the touched
 declarations to the exported names apps import), size, touched apps, tests and SKIPs; the
 agent judges the profile's `judgedTriggers` (money, permissions and published mobile contracts in
-TurboShop) with `file:line` evidence. Any trigger means `alto` and a recommendation to ask for an
-external review; `bajo` recommends merging directly. Rules live in the profile's `blastRadius`. See
+TurboShop) with `file:line` evidence. Any trigger means `alto`. It reports risk only and never suggests asking for a
+review or merging, which the user decides. Rules live in the profile's `blastRadius`. See
 [blast radius](skills/issue-delivery-orchestrator/references/blast-radius.md).
 
 ## Repository rules

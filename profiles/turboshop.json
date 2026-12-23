@@ -65,6 +65,7 @@
       "maximumRetries": 3,
       "commands": {
         "Code Review Failed": "@turboreview review",
+        "Code Review Interrupted": "@turboreview review",
         "Code Review Incomplete": "@turboreview review-rest"
       },
       "stalledCommand": "@turboreview review"

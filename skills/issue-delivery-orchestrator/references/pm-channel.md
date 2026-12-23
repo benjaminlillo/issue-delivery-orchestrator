@@ -1,30 +1,33 @@
 # Canal con el PM
 
 Un run despachado por un agente PM no se detiene a esperar al usuario. Cada pregunta que iría al
-usuario se le envía al PM del proyecto, que decide con autoridad delegada por el usuario.
+usuario se le envía al supervisor del run, una sesión de este mismo workspace que representa al PM y
+decide con autoridad delegada por el usuario.
 
 ## Cuándo aplica
 
 Sólo en `conductor-cloud`, cuando el mensaje inicial del run trae una línea
-`Canal del PM: workspace <workspaceId> (<nombre del workspace>)`. Sin esa línea, o en otro modo,
-todo funciona como siempre. Si el run además es autónomo, manda
+`Canal del PM: sesión "Supervisor <ISSUE>" de este workspace`. Sin una línea `Canal del PM`, o en otro
+modo, todo funciona como siempre. Si el run además es autónomo, manda
 [autonomous-mode.md](autonomous-mode.md) y este canal sólo se usa para avisos.
 
 Un mensaje que el usuario escribe directamente en la sesión del run gana sobre el PM.
 
-## Encontrar la sesión del PM
+## Encontrar al supervisor
 
-El PM atiende sus runs en una sesión aparte, para no mezclarlos con su conversación con el usuario.
-Se llama como su workspace más ` · Runs`, por ejemplo `PM · <proyecto> · Runs`. Resolverla antes de
-cada envío, porque puede cambiar:
+Resolverlo antes de cada envío, porque puede cambiar:
 
 ```bash
-conductor --json workspace session <workspaceId>
+conductor --json workspace session "$CONDUCTOR_WORKSPACE_ID"
 ```
 
-Tomar la sesión cuyo `name` sea `<nombre del workspace> · Runs`. Si no existe, tomar la que se llama
-igual que el workspace. Si no hay ninguna, o hay más de una con el nombre elegido, bloquear con
-`block --decision` y explicarlo en esta sesión: el usuario lo resuelve.
+Tomar la sesión cuyo `name` sea el que dice la línea. Si no hay ninguna, o hay más de una, bloquear con
+`block --decision` y explicarlo en esta sesión: el usuario lo resuelve. No escribirle a sesiones de
+otros workspaces: cada mensaje interrumpe ahí al usuario.
+
+Un PM con skills anteriores manda `Canal del PM: workspace <workspaceId> (<nombre del workspace>)`. Sólo
+en ese caso, listar las sesiones de ese workspace y escribirle a `<nombre del workspace> · Runs` o, si no
+existe, a la que se llama igual que el workspace.
 
 ## Preguntar
 
@@ -36,7 +39,7 @@ igual que el workspace. Si no hay ninguna, o hay más de una con el nombre elegi
    `Pregunta del run IDO <ISSUE> (sesión <$CONDUCTOR_SESSION_ID>):`. Por cada pregunta: contexto,
    por qué ninguna fuente la determina, opciones y recomendación.
 3. Escribir el mensaje en un archivo temporal y enviarlo con
-   `conductor message create --session <sesión del PM> --message-file <ruta>`.
+   `conductor message create --session <sesión del supervisor> --message-file <ruta>`.
 4. Mientras llega la respuesta, avanzar con lo que no dependa de ella. Si no queda nada, registrar
    `block --decision` con la pregunta y terminar el turno diciendo que espera al PM. La respuesta
    llega como un mensaje nuevo en esta sesión; entonces ejecutar `resume`.
@@ -56,12 +59,15 @@ Los workers no escriben al PM: devuelven `NEEDS_USER_DECISION` al principal, que
 
 ## Avisos
 
-Avisarle al PM, con el mismo comando y un mensaje que empiece con `Aviso del run IDO <ISSUE>:`:
+Avisarle al supervisor, con el mismo comando y un mensaje que empiece con `Aviso del run IDO <ISSUE>:`:
 
-- Cuando el run termina con PR: la URL de la PR, la fase y el resumen de decisiones.
+- Cuando abre la PR y cuando termina: la URL de la PR, la fase, los defectos que quedaron fuera de la
+  issue y, si TurboReview quedó en verde sin poder leer el código, que lo dice su comentario.
 - Cuando se bloquea por un impedimento técnico (`block` sin `--decision`): la causa.
 
-El PM usa estos avisos para despachar las issues que quedan libres.
+El supervisor lee `decisions.md` de este workspace para mostrarle al usuario lo que decidió el run, así
+que hay que mantenerlo al día durante el run y no sólo al final. No sugerir en ellos pedir review ni
+mergear: lo decide el usuario.
 
 ## Mensaje final
 
