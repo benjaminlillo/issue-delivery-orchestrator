@@ -105,6 +105,12 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIn("Repository rules win over the spec",
                       (skills / "issue-delivery-grill" / "SKILL.md").read_text())
 
+    def test_ui_reviewers_look_for_visual_defects_beyond_the_prototype(self):
+        for name in ("issue-delivery-playwright-review", "issue-delivery-browser-review"):
+            reviewer = (ROOT / "skills" / name / "SKILL.md").read_text()
+            self.assertIn("El prototipo no cubre los errores\nvisuales de la app real", reviewer)
+            self.assertIn("`decisions.md` registra por cumplir una regla", reviewer)
+
 
 if __name__ == "__main__":
     unittest.main()

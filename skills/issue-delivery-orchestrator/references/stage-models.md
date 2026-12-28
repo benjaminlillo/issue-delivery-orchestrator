@@ -78,7 +78,8 @@ Paquetes de las etapas aisladas:
 - `black-box-ui` (Manual revision): historias `UI`, criterios de aceptación, la sección
   `User Experience Acceptance` completa (comportamiento y diseño, con sus fuentes), resultado esperado,
   runtime ID, URLs, credenciales y datos de prueba, SHA, run ID, worktree y, en una repetición,
-  el escenario `REPAIR-<n>` y las historias invalidadas. No entregar diff, notas de implementación
+  el escenario `REPAIR-<n>` y las historias invalidadas. Incluir las diferencias con el prototipo que
+  `decisions.md` registra por cumplir una regla del repositorio. No entregar diff, notas de implementación
   ni afirmaciones sobre lo que ya funciona: el reviewer prueba como un usuario. Un worker nuevo
   por pasada. El principal prepara runtime y apps; el worker ejecuta la skill del reviewer,
   prepara el manifiesto, ejecuta `prepare-evidence`, inspecciona la copia anotada y devuelve

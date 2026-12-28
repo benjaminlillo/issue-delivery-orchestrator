@@ -91,7 +91,11 @@ nuevo SHA.
 Verificar además cada criterio `UX-NNN` y `UXD-NNN` del spec. Para `UXD-NNN` con fuente
 `Prototype`, comparar con la captura aprobada del mismo título (`prototype.screenshots` en
 `status`) y reportar como `FAIL` cada diferencia visible de estructura, textos, estados o
-jerarquía; las diferencias de datos falsos no cuentan. Para `UXD-NNN` con fuente
+jerarquía. No cuentan las diferencias de datos falsos, las medidas exactas del mock ni las que
+`decisions.md` registra por cumplir una regla del repositorio. El prototipo no cubre los errores
+visuales de la app real: buscar también textos cortados, desbordes, superposiciones, desalineación y
+espaciados o estilos distintos a los de los componentes hermanos, y reportarlos como `FAIL` aunque el
+prototipo no los muestre o los tenga igual. Para `UXD-NNN` con fuente
 `Consistency`, comparar visualmente con los componentes hermanos nombrados y con la app: tipografía,
 espaciados, colores, componentes y alineación. Registrar cada resultado en el manifiesto:
 
