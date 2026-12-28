@@ -78,7 +78,8 @@ Runtime del run levantado. No lanzarla en cada commit.
 6. Cerrar el túnel apenas terminen los workflows.
 7. Revisión UI: comparar cada captura de Maestro con su fila `UXD`, con la captura del prototipo
    aprobado y, si hay dos plataformas, con la misma pantalla de la otra. Comparar cada flujo con su
-   fila `UX`. Registrar PASS o FAIL por historia y plataforma con la captura como evidencia, con el
+   fila `UX`. Aplicar "Criterios de experiencia de usuario" del reviewer del modo, también para los
+   errores visuales que el prototipo no muestra. Registrar PASS o FAIL por historia y plataforma con la captura como evidencia, con el
    mismo contrato de evidencia que el reviewer del modo.
 8. Demo: el video de `record_screen` de cada plataforma es su demo. Guardarlos en el directorio del
    run, copiarlos a `.context/demos/` y entregarlos según [demo-video.md](demo-video.md). Si un

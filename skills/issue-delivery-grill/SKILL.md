@@ -93,8 +93,8 @@ verified as PASS with evidence.
 ## Prototype the user interface
 
 When the change has UI stories, words alone rarely settle how it should look and behave. After the
-user experience branch and before presenting the spec, build a cheap mock that replicates the real
-UI and its Tailwind styles, show it to the user, and iterate on their comments until they approve
+user experience branch and before presenting the spec, build a cheap mock that looks as close
+to the real app as possible and reuses its styles, show it to the user, and iterate on their comments until they approve
 it, following [prototype.md](../issue-delivery-orchestrator/references/prototype.md). Skip it only when the user says "sin prototipo", there is no UI
 change, or the run is autonomous, and record the skip. Once approved, record `Prototype: <screenshot
 title>` as the source of every design decision it defines.
