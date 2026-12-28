@@ -90,6 +90,18 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIn("[pm-channel.md](references/pm-channel.md)", orchestrator)
         self.assertIn("[pm-channel.md](pm-channel.md)", policy)
 
+    def test_repository_rules_win_over_silent_specs_and_prototypes(self):
+        skills = ROOT / "skills"
+        references = skills / "issue-delivery-orchestrator" / "references"
+        policy = (references / "decision-policy.md").read_text()
+        triage = (skills / "issue-delivery-blocker-triage" / "SKILL.md").read_text()
+        prototype = (references / "prototype.md").read_text()
+
+        self.assertIn("## Cuando el spec y una regla no coinciden", policy)
+        self.assertIn("sólo la omite, no hay contradicción: decidir `FIX`", triage)
+        build = prototype[prototype.index("## Construirlo barato"):prototype.index("## Mostrarlo e iterar")]
+        self.assertIn("`REVIEW.md`", build)
+
 
 if __name__ == "__main__":
     unittest.main()

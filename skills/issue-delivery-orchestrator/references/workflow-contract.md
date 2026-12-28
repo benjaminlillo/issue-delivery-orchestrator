@@ -160,7 +160,7 @@ explícitas que ya existan en el spec. Toda regla que requiera inferir una decis
 
 - `FIX`: problema válido, material, causado o agravado por la branch y compatible con el spec.
 - `SKIP`: inválido, ya cubierto, heredado, insignificante, especulativo o previamente descartado.
-- `NEEDS_USER_DECISION`: el cambio solicitado contradice un acuerdo aprobado. Nunca degradarlo a FIX o SKIP sin decisión.
+- `NEEDS_USER_DECISION`: mantener lo aprobado causaría un defecto real o lo aprobado contradice de forma expresa una regla del repositorio. Nunca degradarlo a FIX o SKIP sin decisión.
 
 Los SKIP son pegajosos por causa raíz. Guardarlos mediante `issue-delivery-blocker-triage` dentro de `.local-runtime/issue-delivery-orchestrator/<run-id>/blocker-triage/`, incluyendo un motivo público breve y sin información sensible.
 

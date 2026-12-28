@@ -362,7 +362,8 @@ incluya. No usar el historial de esta conversación como fuente de la revisión.
    - `Corregir`: `FIX`. Entregarlo a `issue-delivery-implement`, validar, repetir Refactor e
      integrar `target` cuando corresponda. Registrar la señal de lección.
    - `Considerar`: resolverlo con los criterios de `issue-delivery-blocker-triage`: `SKIP` si no
-     vale la pena según YAGNI y el spec, `FIX` si es material, o `NEEDS_USER_DECISION` si
+     vale la pena según YAGNI y el spec (que el spec o el prototipo no lo mencione no basta si lo
+     exige una regla del repositorio), `FIX` si es material, o `NEEDS_USER_DECISION` si
      contradice un acuerdo o pide cambiar scope.
    - `Descartado`: no requiere acción.
 5. Después de cada reparación, volver a ejecutar `review-pr` con el SHA de la revisión anterior
@@ -621,7 +622,7 @@ Los comentarios de intentos fallidos no traen blockers: reconocerlos con `NONE`,
 review incompleta haya publicado hallazgos, que se procesan como cualquier otro.
 
 1. Invocar `issue-delivery-blocker-triage` con el snapshot.
-2. Si una solicitud contradice spec, ticket o decisión del Grill, registrar `NEEDS_USER_DECISION` y pausar.
+2. Si el triage devuelve `NEEDS_USER_DECISION`, registrarlo y pausar. Que el spec o el prototipo omita lo que exige una regla del repositorio no es una contradicción: es `FIX`, según [decision-policy.md](references/decision-policy.md).
 3. Si el usuario mantiene el spec, guardar `SKIP` pegajoso. Si acepta al reviewer, actualizar primero spec y tickets en Linear y recién después editar.
 4. Antes de editar por uno o más `FIX`, revisar `repairBudget` del snapshot o
    `reviewRepairBudget` de `status`. TurboShop autoriza bloques de cinco reparaciones. Una

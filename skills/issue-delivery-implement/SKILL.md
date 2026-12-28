@@ -24,7 +24,9 @@ Leer [validation.md](references/validation.md) antes de calcular o ejecutar vali
    `Consistency`, reutilizar los componentes, espaciados y estilos de los hermanos nombrados y de la
    app; no introducir una estética propia. Cuando la fuente sea `Prototype`, usar como referencia
    visual las capturas aprobadas y la carpeta del prototipo que vienen en el paquete, pero
-   construir con los componentes reales del producto; no copiar el HTML ni el CSS del mock.
+   construir con los componentes reales del producto; no copiar el HTML ni el CSS del mock. Si el
+   spec o el prototipo omite algo que exige una regla del repositorio, incluido `REVIEW.md`, cumplir la
+   regla y devolver la diferencia al principal para que la registre.
 5. Tratar las `Architecture Constraints` aprobadas como contrato vinculante. Si el pedido o el spec
    contradicen una regla aplicable del repositorio o una fuente arquitectónica citada, no editar. Devolver
    `NEEDS_USER_DECISION` con las fuentes en conflicto.
