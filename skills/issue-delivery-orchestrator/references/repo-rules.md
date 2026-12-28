@@ -23,8 +23,16 @@ Las tarjetas de `docs/lessons/` no son reglas. Nunca aplicarlas, citarlas como f
 cargarlas como contexto. No editar archivos de reglas: si una decisión parece una regla general,
 registrarla como señal de lección.
 
-Un spec o ticket no puede contradecir en silencio una regla aplicable. Si lo hace, la etapa que lo
-detecta lo trata como `NEEDS_USER_DECISION`.
+## Las reglas ganan sobre el spec
+
+Todas las reglas aplicables, incluido `REVIEW.md`, ganan sobre el spec, los tickets y el prototipo. La
+única salvedad es una excepción que el usuario decidió a propósito. Se registra en la tabla
+`Pre-resolved questions` del spec, con una fila que nombra la regla y su archivo, lo que se hará en su
+lugar y `user decision` como fuente. Sin esa fila no hay excepción, aunque el spec diga otra cosa.
+
+Al escribir el spec, comprobar cada sección contra las reglas antes de pedir la aprobación y
+mostrarle al usuario cada choque. En las etapas siguientes, resolverlo como indica "Cuando el spec y
+una regla no coinciden" de [decision-policy.md](decision-policy.md).
 
 ## Commits y textos
 
