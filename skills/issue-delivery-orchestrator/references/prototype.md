@@ -52,8 +52,11 @@ del producto. No levantar el Local Runtime, la app ni el backend.
     -i apps/<app>/src/app/global.css -o <prototype-dir>/styles.css
   ```
 
-- Usar datos falsos realistas y mostrar los estados acordados (vacío, carga, error, éxito,
-  permisos), por ejemplo con un selector de estado visible sólo en el prototipo.
+- Usar datos falsos realistas y variados, suficientes para ver el cambio en uso y no con un solo
+  registro. Mostrar los estados acordados (vacío, carga, error, éxito, permisos), por ejemplo con un
+  selector de estado visible sólo en el prototipo.
+- Elegir el rol de usuario que usa la función y mostrar sólo el menú y las acciones que el código le
+  permite a ese rol.
 - Antes de mostrarlo por primera vez, abrirlo en Chrome headless, mirar una captura y compararla con el
   código de la pantalla real. Corregir estilos que no cargaron, íconos que faltan y diferencias con los
   componentes hermanos.
