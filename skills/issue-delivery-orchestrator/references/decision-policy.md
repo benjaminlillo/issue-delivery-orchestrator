@@ -21,6 +21,23 @@ Ante una duda, buscar la respuesta en este orden y decidir con la primera fuente
 5. El comportamiento actual en todo lo que la issue no pide cambiar.
 6. Sin Figma u otro diseño, la estética de la app y los componentes hermanos de la página.
 
+## Cuando el spec y una regla no coinciden
+
+`REVIEW.md` cuenta aquí como regla del repositorio, igual que las capas de
+[repo-rules.md](repo-rules.md). Aplica al implementar y al evaluar un hallazgo de `review-pr` o de un
+bot:
+
+- **El spec, el ticket o el prototipo aprobado no dice nada sobre lo que exige la regla.** Omitir no es
+  contradecir: cumplir la regla. Un hallazgo válido de este tipo es `FIX`, nunca `SKIP` porque el
+  prototipo no lo muestra. Registrar la diferencia en `decisions.md` y en la descripción de la PR.
+- **Lo aprobado contradice la regla de forma expresa.** Devolver `NEEDS_USER_DECISION` citando ambos
+  textos. No descartar el hallazgo por cuenta propia. En un run autónomo gana la regla.
+- **El spec registra que el usuario aceptó no cumplir esa regla.** Ya está decidido: `SKIP` citando el
+  acuerdo, sin volver a preguntar.
+
+Ejemplo: el prototipo muestra un botón de guardar deshabilitado sin explicar por qué, y `REVIEW.md` pide
+un mensaje junto al campo que falta. El prototipo no acordó ocultar el mensaje, así que se agrega.
+
 ## Cuándo preguntar
 
 En un run interactivo, devolver `NEEDS_USER_DECISION` sólo si se cumple al menos una condición:

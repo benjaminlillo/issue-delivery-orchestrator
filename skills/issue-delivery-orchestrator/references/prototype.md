@@ -39,6 +39,13 @@ del producto. No levantar el Local Runtime, la app ni el backend.
 - Usar datos falsos realistas y mostrar los estados acordados (vacío, carga, error, éxito,
   permisos), por ejemplo con un selector de estado visible sólo en el prototipo.
 
+- Antes de mostrarlo, revisarlo contra las reglas de UI del repositorio: la sección de frontend de
+  `REVIEW.md`, los `docs/rules/` de UI y formularios que apliquen y el `AGENTS.md` de la app. Corregir
+  el mock donde no las cumpla. Por ejemplo, un botón de guardar deshabilitado muestra junto al campo
+  qué falta. Repetir la revisión antes de tomar las capturas aprobadas.
+- Si el usuario pide algo que contradice una de esas reglas, decírselo antes de aprobar. Si lo
+  mantiene, dejar el acuerdo escrito en el spec con la regla que no se cumple.
+
 ## Mostrarlo e iterar
 
 - En `conductor-cloud`, ejecutar
@@ -87,3 +94,4 @@ run lo adopta después con `prototype-adopt`, como indica
   el HTML ni el CSS del mock.
 - La revisión UI final compara el resultado con las capturas aprobadas en cada fila `UXD` con
   fuente `Prototype` y reporta las diferencias visibles como fallos.
+  Una diferencia registrada en `decisions.md` por cumplir una regla del repositorio no es un fallo.
