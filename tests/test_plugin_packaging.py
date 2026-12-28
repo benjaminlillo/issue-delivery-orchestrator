@@ -101,6 +101,9 @@ class PluginPackagingTests(unittest.TestCase):
         self.assertIn("sólo la omite, no hay contradicción: decidir `FIX`", triage)
         build = prototype[prototype.index("## Construirlo barato"):prototype.index("## Mostrarlo e iterar")]
         self.assertIn("`REVIEW.md`", build)
+        self.assertIn("## Las reglas ganan sobre el spec", (references / "repo-rules.md").read_text())
+        self.assertIn("Repository rules win over the spec",
+                      (skills / "issue-delivery-grill" / "SKILL.md").read_text())
 
 
 if __name__ == "__main__":

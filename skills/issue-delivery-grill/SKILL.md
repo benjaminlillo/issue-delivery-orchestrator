@@ -24,6 +24,8 @@ Return the canonical spec in the conversation unless the user explicitly request
 
 Apply the repository rule layers described in [repo-rules.md](../issue-delivery-orchestrator/references/repo-rules.md) before evaluating the proposal. Never treat `docs/lessons/` cards as rules. Resolve the repository root, then inspect the relevant context map, domain documentation, accepted ADRs, source task, owning code, schemas, routes, and existing tests. Record the exact repository-relative path of each architectural source that materially constrains the change.
 
+Repository rules win over the spec, the tickets and the prototype. This covers every applicable layer, not only UI: architecture, transactions, migrations, permissions, audit, testing and the `REVIEW.md` checklist. When a request or a decision conflicts with a rule, tell the user which rule and recommend following it. Only the user can accept an exception. Record it as a row in `Pre-resolved questions` that names the rule and its file, what will be done instead, and `user decision` as its source.
+
 Use repository exploration to answer factual questions instead of asking the user. Verify claims about current behavior and use canonical terminology from the code and documentation. Distinguish verified facts, user decisions, and inferences; never turn an inference into an agreed requirement.
 
 Do not create missing documentation or instruction files. Do not implement product code while producing the spec.
@@ -302,7 +304,10 @@ Before presenting the spec, verify:
 - No unresolved material decision remains.
 - The implementation walkthrough ran for every user story and changed seam, and each question it
   produced is either answered in `Pre-resolved questions` or was decided by the user.
-- The spec is internally consistent with repository rules and the source task.
+- You re-read every applicable repository rule file and `REVIEW.md` against the finished spec, section
+  by section. Anything a rule requires and the spec omits was added, and every deviation has its
+  exception row in `Pre-resolved questions`.
+- The spec is internally consistent with the source task.
 
 ## Reconcile and publish
 

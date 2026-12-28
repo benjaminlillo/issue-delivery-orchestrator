@@ -9,11 +9,12 @@ puede deducir. Esta política aplica a todas las etapas posteriores al grill: Im
 Ante una duda, buscar la respuesta en este orden y decidir con la primera fuente que la determine:
 
 1. El spec aprobado, incluida su tabla `Pre-resolved questions`, los tickets y las decisiones del
-   grill.
+   grill, salvo en lo que choque con una regla del repositorio.
 2. Lo que la issue pide de forma literal, con el menor alcance posible (YAGNI). Lo no
    imprescindible va a `Deferred`.
 3. Las reglas del repositorio ([repo-rules.md](repo-rules.md)) y los patrones existentes de la app.
-   Una regla del repositorio gana sobre el spec: corregir el spec antes de implementar.
+   Una regla del repositorio gana sobre el spec, salvo una excepción que el usuario decidió y quedó
+   registrada.
 4. Lo más consistente para el usuario final: que el cambio se comporte como los flujos parecidos
    que ya usa en la app. Mismos pasos, textos, estados vacíos, mensajes de error, confirmaciones,
    ubicación de acciones y navegación. Si dos opciones cumplen la issue, elegir la que el usuario
@@ -32,7 +33,7 @@ bot:
   prototipo no lo muestra. Registrar la diferencia en `decisions.md` y en la descripción de la PR.
 - **Lo aprobado contradice la regla de forma expresa.** Devolver `NEEDS_USER_DECISION` citando ambos
   textos. No descartar el hallazgo por cuenta propia. En un run autónomo gana la regla.
-- **El spec registra que el usuario aceptó no cumplir esa regla.** Ya está decidido: `SKIP` citando el
+- **`Pre-resolved questions` registra que el usuario aceptó no cumplir esa regla.** Ya está decidido: `SKIP` citando el
   acuerdo, sin volver a preguntar.
 
 Ejemplo: el prototipo muestra un botón de guardar deshabilitado sin explicar por qué, y `REVIEW.md` pide
